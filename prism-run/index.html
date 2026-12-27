@@ -227,6 +227,29 @@ body.in-run .toast{bottom:max(20px,calc(env(safe-area-inset-bottom) + 8px));z-in
  body:not(.in-run) .top .actions{gap:3px}
  body:not(.in-run) .top .utility-btn,body:not(.in-run) .top #soundBtn,body:not(.in-run) .top #fullBtn{font-size:10px;padding:5px 5px;min-height:32px}
 }
+
+.campaign-tabs{display:flex;gap:6px;margin:0 0 8px;flex:none}
+.campaign-tabs button{flex:1;font-size:12px;padding:6px 8px;min-height:35px;border-radius:8px}
+.campaign-tabs button[aria-pressed=true]{border-color:#72f3cf;background:#173a34;color:#a3ffe5}
+.award-grid{display:flex;flex-wrap:wrap;gap:7px}
+.award{font-size:11px;border:1px solid #35455b;padding:7px 10px;border-radius:7px;color:#8297ac;background:#142131}
+.award.earned{color:#ffe59a;border-color:#7b633c;background:#322c25}
+.gauntlet-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.gauntlet-card{display:flex;flex-direction:column;gap:9px;padding:14px;background:#142231;border:1px solid #354963;border-radius:12px;}
+.gauntlet-card strong{font-size:17px}
+.gauntlet-card p{flex:1;margin:0}
+.gauntlet-stats{display:flex;gap:8px;justify-content:space-between;font-size:11px;color:#a9c3d5}
+.gauntlet-card .primary{width:100%;font-size:12px;min-height:36px}
+.death-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0 6px}
+.death-head h3{margin:0!important}
+.death-head select{background:#0e1827;border:1px solid #3c5069;color:#e6f3ff;padding:6px 8px;font:inherit;font-size:12px;border-radius:7px;min-width:145px}
+.death-chart{padding:9px 12px 8px;background:#0e1928;border:1px solid #2a3d56;border-radius:10px;margin-bottom:12px}
+.death-summary{font-size:11px;color:#b7cce0;min-height:16px;margin-bottom:6px}
+.death-bars{display:flex;height:54px;align-items:end;gap:3px;border-bottom:1px solid #39506a}
+.death-bin{height:100%;flex:1;display:flex;align-items:end}
+.death-bar{width:100%;min-height:2px;background:linear-gradient(#ffb164,#f46a8b);border-radius:3px 3px 0 0}
+.death-axis{display:flex;justify-content:space-between;font-size:9px;margin-top:4px;color:#7e95af}
+@media(orientation:landscape) and (max-height:550px){.campaign-tabs{gap:4px;margin-bottom:4px}.campaign-tabs button{font-size:10.5px;min-height:28px;padding:4px 5px}.gauntlet-card{padding:9px;gap:6px}.gauntlet-card strong{font-size:14px}.gauntlet-card .primary{min-height:31px}.gauntlet-grid{gap:6px}.death-bars{height:40px}}
 </style>
 </head>
 <body>
@@ -248,8 +271,8 @@ body.in-run .toast{bottom:max(20px,calc(env(safe-area-inset-bottom) + 8px));z-in
 <div class="toast" id="toast" role="status"></div>
 </section>
 <div class="below"><span class="control-note">Tap the playfield or press Space / ↑ / controller A to jump.</span><div class="controls"><button id="practiceBtn" aria-pressed="false">◇ Practice: off</button><button id="pauseBtn" class="hide">Ⅱ Pause</button><button id="restartBtn" class="hide">↻ Retry</button><button id="menuBtn" class="hide">Courses</button></div></div>
-<div class="menu-only"><div class="section-head"><h2>Choose a course</h2><span id="campaignSummary">12 original courses</span></div><div class="courses" id="courses"></div>
-<div class="settings"><div class="settings-row"><strong>Prism color</strong><div id="swatches" class="swatches"></div></div><div class="settings-row"><strong>Player position</strong><div id="positionOptions" class="position-options" role="group" aria-label="Player position"></div></div></div><div class="footer">v1.3 · No ads · Progress saved on this device</div></div>
+<div class="menu-only"><div class="section-head"><h2>Choose a course</h2><span id="campaignSummary">18 courses</span></div><div class="campaign-tabs" aria-label="Campaign"><button id="classicTab">Original</button><button id="expertTab">Expert</button><button id="gauntletBtn">Gauntlet</button></div><div class="courses" id="courses"></div>
+<div class="settings"><div class="settings-row"><strong>Prism color</strong><div id="swatches" class="swatches"></div></div><div class="settings-row"><strong>Player position</strong><div id="positionOptions" class="position-options" role="group" aria-label="Player position"></div></div></div><div class="footer">v1.4 · No ads · Progress saved on this device</div></div>
 </main>
 <section id="utilityPanel" class="utility-panel" hidden aria-modal="true" role="dialog" aria-label="Prism Run tools">
  <div class="utility-shell"><div class="utility-head"><div><div class="eyebrow" id="utilityKicker">PRISM RUN</div><h2 id="utilityTitle">Locker</h2></div><button id="utilityClose" class="icon-button">✕ Close</button></div><div id="utilityBody" class="utility-body"></div></div>
@@ -311,6 +334,50 @@ const definitions=[
  [26.5,"fast",1.22],[28.6,"q"],[30.7,"b",90,112],[33.7,"normal"],[36,"up"],[39.2,"ct"],[41.5,"cb",84,102],[44,"ct"],[47,"down"],
  [50,"g",353],[50.78,"ring",130],[54,"d"],[56.2,"flight"],[59.1,"aw",153,118],[62.4,"ac",146,121],[65.5,"aw",131,118],[68,"run"],
  [72.4,"fast",1.18],[74.3,"t"],[76.2,"q"],[78.25,"d"]]}
+,
+ {name:"Velocity",subtitle:"React to rapid speed changes and compressed jump sequences",difficulty:"Expert · Speed",color:"#ff6c91",dark:"#652b43",sky:"#24172d",speed:435,spikeHeight:43,beats:98,track:"velocity",checkpoints:[20,40,59,79,90],items:[
+ [2.6,"t"],[4.35,"b",98,110],[6,"g",150],[8,"fast",1.32],[10,"q"],[11.6,"b",107,115],[15.05,"g",175],[16.85,"q"],[18.1,"normal"],
+ [22,"p"],[22.7,"q"],[25,"g",165],[26.6,"b",92,105],[28.25,"slow"],[30,"t"],[32.1,"b",95,105],[34.1,"fast",1.36],[36.2,"q"],[38,"d"],
+ [42,"b",110,116],[43.75,"g",185],[45.5,"q"],[47.1,"normal"],[49,"t"],[50.6,"u",58,165],[52.2,"g",155],[54,"b",100,110],[56,"fast",1.3],[57.5,"t"],
+ [61,"q"],[62.7,"b",110,116],[64.35,"g",182],[66.1,"q"],[67.8,"normal"],[70,"b",96,98],[71.7,"t"],[73.4,"p"],[74.15,"b",108,114],[76.4,"q"],
+ [81,"fast",1.36],[83.1,"q"],[84.8,"b",108,120],[86.5,"g",184],[88.2,"normal"],[92,"t"],[93.7,"b",105,115],[95.35,"q"],[97,"d"]]},
+ {name:"Zero Gravity",subtitle:"Alternate rails, dodge inverted spikes and time the next flip",difficulty:"Expert · Gravity",color:"#83bfff",dark:"#294b6b",sky:"#14223d",speed:424,spikeHeight:43,beats:104,track:"velocity",checkpoints:[18.8,36,54,73,91],items:[
+ [2.7,"q"],[4.5,"b",93,95],[7,"up"],[9.7,"ct"],[11.6,"cb",90,105],[13.4,"cq"],[15.3,"down"],[17.8,"t"],
+ [21,"up"],[24,"cq"],[25.8,"cb",104,112],[27.6,"ct"],[29.6,"down"],[32,"g",158],[34,"q"],[37.6,"up"],[40.3,"ct"],[42.2,"cb",96,108],[44.2,"cq"],[46,"down"],[48.4,"p"],[49.1,"q"],[51.4,"b",98,110],
+ [56,"up"],[58.7,"cq"],[60.5,"cb",105,112],[62.3,"ct"],[64.1,"cq"],[66.1,"down"],[68.5,"g",170],[70.5,"q"],
+ [75,"up"],[77.8,"ct"],[79.55,"cb",105,115],[81.4,"cq"],[83.2,"down"],[85.7,"t"],[87.4,"b",108,110],[89.1,"d"],
+ [93,"up"],[95.7,"cq"],[97.5,"cb",104,110],[99.5,"ct"],[101.5,"down"]]},
+ {name:"Blackout",subtitle:"Thread narrow flight corridors and switch altitude quickly",difficulty:"Expert+ · Flight",color:"#9aefc0",dark:"#245744",sky:"#0a242b",speed:421,spikeHeight:40,beats:106,track:"velocity",checkpoints:[20,37.4,53,71,89],items:[
+ [3,"t"],[5.2,"b",85,102],[8,"flight"],[11,"aw",164,128],[13.8,"ac",174,125],[16.7,"aw",143,145],[16.7,"ac",90,145],[19.4,"aw",78,134],[19.4,"ac",157,134],
+ [23.1,"aw",172,135],[26,"ac",173,135],[29,"aw",115,145],[29,"ac",119,145],[32,"aw",158,132],[34.9,"ac",164,128],[38.8,"run"],[41.5,"q"],[43.2,"g",155],[45.1,"b",95,110],[47.5,"flight"],
+ [50,"aw",153,140],[50,"ac",78,140],[54.5,"aw",66,145],[54.5,"ac",171,145],[57.6,"aw",175,135],[60.45,"ac",174,138],[63.3,"aw",120,148],[63.3,"ac",116,148],[66.2,"aw",157,135],[69.2,"ac",165,132],
+ [73,"aw",167,142],[76,"ac",174,138],[79,"aw",119,145],[79,"ac",119,145],[82.2,"aw",163,145],[82.2,"ac",69,145],[85.2,"aw",64,145],[85.2,"ac",169,145],[88,"run"],
+ [91,"t"],[92.7,"b",96,108],[94.5,"g",154],[96.8,"flight"],[99.4,"aw",173,135],[102.2,"ac",170,140],[105,"run"]]},
+ {name:"Chain Reaction",subtitle:"Use consecutive ring boosts to survive extended gaps",difficulty:"Expert+ · Rings",color:"#ffd16b",dark:"#6d5028",sky:"#302137",speed:422,spikeHeight:42,beats:110,track:"velocity",checkpoints:[20,38,59,80,99],items:[
+ [3,"q"],[5,"b",91,108],[8,"g",590],[8.82,"ring",125],[10.08,"ring",222],[12.6,"t"],[14.5,"b",99,110],[17,"g",158],[18.6,"d"],
+ [22.5,"g",610],[23.32,"ring",128],[24.62,"ring",226],[27.4,"q"],[29.25,"b",106,112],[31.1,"u",58,165],[33.2,"g",170],[35.15,"t"],
+ [40,"fast",1.16],[42.5,"g",660],[43.28,"ring",126],[44.8,"ring",215],[47.3,"q"],[49.2,"normal"],[51,"b",102,108],[53,"t"],[55,"g",165],[57,"q"],
+ [62,"g",620],[62.85,"ring",129],[64.24,"ring",224],[67.1,"q"],[69.1,"b",101,110],[71,"u",58,166],[73,"g",170],[75,"q"],[77,"t"],
+ [82.5,"g",620],[83.32,"ring",128],[84.72,"ring",226],[87.7,"t"],[89.5,"b",105,114],[91.3,"g",172],[93.25,"q"],[95.1,"b",105,115],[97,"d"],
+ [101,"g",615],[101.85,"ring",126],[103.22,"ring",224],[106,"q"],[108,"t"]]},
+ {name:"Singularity",subtitle:"Change mechanics at speed, without losing your rhythm",difficulty:"Master · Mixed",color:"#e799ff",dark:"#613c75",sky:"#251837",speed:435,spikeHeight:44,beats:116,track:"oblivion",checkpoints:[19,38,55,73,91,105],items:[
+ [2.6,"q"],[4.3,"b",102,112],[6.1,"g",165],[8.3,"fast",1.24],[10.45,"q"],[12.2,"b",106,111],[14.1,"normal"],[16,"p"],[16.76,"q"],
+ [21,"flight"],[23.5,"aw",171,138],[26.2,"ac",172,134],[29.05,"aw",132,145],[29.05,"ac",103,145],[32,"aw",170,132],[34.85,"ac",172,136],[37,"run"],
+ [40,"up"],[42.7,"cq"],[44.55,"cb",102,110],[46.4,"ct"],[48.2,"down"],[51,"q"],[52.8,"g",166],
+ [57,"fast",1.28],[59.1,"q"],[60.85,"b",110,118],[62.6,"g",185],[64.5,"normal"],[66.2,"g",345],[66.98,"ring",135],[70,"q"],
+ [75,"flight"],[77.5,"aw",174,140],[80.3,"ac",173,140],[83.1,"aw",105,148],[83.1,"ac",132,148],[86.1,"aw",166,138],[89,"run"],
+ [93,"up"],[95.6,"cq"],[97.45,"cb",104,112],[99.4,"ct"],[101.7,"down"],[104,"d"],
+ [107,"g",337],[107.8,"ring",132],[111,"q"],[112.8,"b",106,114],[114.6,"t"]]},
+ {name:"Oblivion",subtitle:"A marathon of demanding speed, flight, gravity and ring sequences",difficulty:"Legend · Marathon",color:"#ff7e5e",dark:"#703a38",sky:"#2e1428",speed:448,spikeHeight:45,beats:158,track:"oblivion",checkpoints:[18.5,37.5,56,75,94,113,133,146],items:[
+ [2.6,"q"],[4.25,"b",108,114],[5.95,"g",174],[7.7,"fast",1.28],[9.8,"q"],[11.5,"b",111,116],[13.2,"g",188],[14.9,"q"],[16.5,"normal"],
+ [21,"up"],[23.6,"cq"],[25.4,"cb",106,115],[27.2,"ct"],[29,"cq"],[31.2,"down"],[34,"g",171],[35.8,"q"],
+ [40,"flight"],[42.7,"aw",172,142],[45.5,"ac",175,138],[48.45,"aw",140,144],[48.45,"ac",96,144],[51.4,"aw",70,145],[51.4,"ac",168,145],[54.4,"aw",170,140],
+ [58.6,"ac",178,142],[61.55,"aw",119,145],[61.55,"ac",119,145],[64.7,"aw",172,135],[67.6,"ac",175,140],[70.5,"run"],[73.3,"q"],
+ [77.5,"g",625],[78.35,"ring",127],[79.65,"ring",222],[82.2,"q"],[84,"b",106,116],[85.8,"g",173],[87.6,"fast",1.3],[89.7,"q"],[91.6,"b",110,114],[93.3,"normal"],
+ [96.5,"up"],[99,"cq"],[100.8,"cb",106,116],[102.6,"ct"],[104.5,"cq"],[106.6,"down"],[109.2,"g",172],[111,"q"],
+ [115.5,"flight"],[118,"aw",173,143],[120.8,"ac",174,139],[123.6,"aw",152,143],[123.6,"ac",84,143],[126.5,"aw",65,144],[126.5,"ac",172,144],[129.4,"aw",173,138],[132,"run"],
+ [135.5,"g",345],[136.25,"ring",132],[139.15,"q"],[141,"b",110,115],[142.85,"g",181],[144.6,"d"],
+ [148.2,"fast",1.32],[150.2,"q"],[151.9,"b",112,117],[153.6,"g",170],[155.85,"t"],[157.4,"s"]]}
 
 ];
 const crystalSpots=[
@@ -325,7 +392,13 @@ const crystalSpots=[
  [[12,180],[19,190],[39,215]],
  [[11.3,185],[27.9,150],[55.3,180]],
  [[9.25,190],[23.6,190],[56.35,190]],
- [[12,200],[42,180],[51.4,190]]
+ [[12,200],[42,180],[51.4,190]],
+ [[10.3,120],[43.95,245],[86.8,75]],
+ [[10,185],[43.9,290],[96,170]],
+ [[11.35,205],[29.3,155],[82.5,190]],
+ [[9.35,190],[43.85,205],[102.4,195]],
+ [[26.5,30],[66.95,140],[96,165]],
+ [[23.9,165],[48.7,175],[78.9,200]]
 ];
 function buildLevel(d,index){
  const unit=d.speed*BEAT,obs=[],gates=[],rings=[],crystals=[];
@@ -357,17 +430,20 @@ function buildLevel(d,index){
  return {...d,index,unit,end,duration,obs,gates,rings,crystals,ceiling,gaps:obs.filter(o=>o.kind==="gap"),checkpoints:(d.checkpoints||[]).map(n=>n*unit)};
 }
 const levels=definitions.map(buildLevel);
-const colors=["#72f3cf","#ffb85e","#bda2ff","#76bbff","#ff709f","#f3f5ff"];
-const STORE="prism-run-v1.3",V12_STORE="prism-run-v1.2",LEGACY_STORE="prism-run-v1";
+const colors=["#72f3cf","#ffb85e","#bda2ff","#76bbff","#ff709f","#f3f5ff","#f9d66b","#5fe8fa","#ff416c","#aafa77","#e1a8ff"];
+const colorNames=["Mint","Amber","Violet","Blue","Pink","White","Gold","Glacier","Ember","Acid","Amethyst"];
+const specialColors=[{index:6,name:"Gold",wins:12},{index:7,name:"Glacier",coins:36},{index:8,name:"Ember",wins:15},{index:9,name:"Acid",coins:45},{index:10,name:"Amethyst",coins:54}];
+const gauntlets=[{id:"classic",name:"Classic sprint",desc:"Three original courses in a row",stages:[0,2,4]},{id:"mechanics",name:"Mechanic trial",desc:"Four flight, gravity and ring courses",stages:[8,9,10,11]},{id:"expert",name:"Expert circuit",desc:"All six expert courses, without a death",stages:[12,13,14,15,16,17]}];
+const STORE="prism-run-v1.4",V13_STORE="prism-run-v1.3",V12_STORE="prism-run-v1.2",LEGACY_STORE="prism-run-v1";
 const positions=[{value:22,label:"Left"},{value:30,label:"Offset"},{value:38,label:"Farther"}];
-const skins=[{id:"prism",name:"Prism",icon:"◆",wins:0},{id:"orb",name:"Orb",icon:"●",wins:2},{id:"dart",name:"Dart",icon:"▲",wins:4},{id:"hex",name:"Hex core",icon:"⬢",wins:6},{id:"nova",name:"Nova",icon:"✦",wins:8},{id:"halo",name:"Halo",icon:"◉",coins:6},{id:"crown",name:"Crown",icon:"✧",coins:18}];
-const trails=[{id:"classic",name:"Classic",icon:"···",wins:0},{id:"comet",name:"Comet",icon:"━━",wins:3},{id:"pulse",name:"Pulse",icon:"◆◇",wins:6},{id:"stardust",name:"Stardust",icon:"✦✧",coins:6},{id:"aurora",name:"Aurora",icon:"≋",coins:12}];
-function freshData(){return {selected:0,best:Array(12).fill(0),wins:Array(12).fill(false),practiceBest:Array(12).fill(0),crystals:Array(12).fill(0),color:0,sound:true,practice:false,position:30,skin:"prism",trail:"classic",stats:{attempts:Array(12).fill(0),practiceAttempts:Array(12).fill(0),clears:Array(12).fill(0),seconds:0},custom:[],customBest:{}};}
+const skins=[{id:"prism",name:"Prism",icon:"◆",wins:0},{id:"orb",name:"Orb",icon:"●",wins:2},{id:"dart",name:"Dart",icon:"▲",wins:4},{id:"hex",name:"Hex core",icon:"⬢",wins:6},{id:"nova",name:"Nova",icon:"✦",wins:8},{id:"halo",name:"Halo",icon:"◉",coins:6},{id:"crown",name:"Crown",icon:"✧",coins:18},{id:"vortex",name:"Vortex",icon:"✺",wins:12},{id:"titan",name:"Titan",icon:"⬣",wins:15},{id:"legend",name:"Legend",icon:"✵",wins:18},{id:"eclipse",name:"Eclipse",icon:"◈",coins:54}];
+const trails=[{id:"classic",name:"Classic",icon:"···",wins:0},{id:"comet",name:"Comet",icon:"━━",wins:3},{id:"pulse",name:"Pulse",icon:"◆◇",wins:6},{id:"stardust",name:"Stardust",icon:"✦✧",coins:6},{id:"aurora",name:"Aurora",icon:"≋",coins:12},{id:"lightning",name:"Lightning",icon:"ϟ",wins:12},{id:"spectrum",name:"Spectrum",icon:"≋",coins:42},{id:"legendTrail",name:"Legend",icon:"✦",gauntlet:"expert"}];
+function freshData(){return {selected:0,best:Array(levels.length).fill(0),wins:Array(levels.length).fill(false),practiceBest:Array(levels.length).fill(0),crystals:Array(levels.length).fill(0),color:0,sound:true,practice:false,position:30,skin:"prism",trail:"classic",stats:{attempts:Array(levels.length).fill(0),practiceAttempts:Array(levels.length).fill(0),clears:Array(levels.length).fill(0),seconds:0,deaths:Array.from({length:levels.length},()=>Array(101).fill(0))},gauntlet:Object.fromEntries(gauntlets.map(g=>[g.id,{attempts:0,best:0,clears:0}])),custom:[],customBest:{}};}
 function load(){
  const out=freshData();
  try{
-  const current=localStorage.getItem(STORE),previous12=current?null:localStorage.getItem(V12_STORE),legacy=current||previous12?null:localStorage.getItem(LEGACY_STORE);
-  const previous=JSON.parse(current||previous12||legacy||"{}");
+  const current=localStorage.getItem(STORE),previous13=current?null:localStorage.getItem(V13_STORE),previous12=current||previous13?null:localStorage.getItem(V12_STORE),legacy=current||previous13||previous12?null:localStorage.getItem(LEGACY_STORE);
+  const previous=JSON.parse(current||previous13||previous12||legacy||"{}");
   const map=legacy?[0,2,4]:levels.map((_,i)=>i);
   for(const [from,to] of map.entries()){
    out.best[to]=Math.max(0,Math.min(100,Number(previous.best?.[from])||0));
@@ -375,6 +451,7 @@ function load(){
    out.wins[to]=!!previous.wins?.[from]||out.best[to]===100;
    out.crystals[to]=(Number(previous.crystals?.[from])||0)&7;
    for(const key of ["attempts","practiceAttempts","clears"])out.stats[key][to]=Math.max(0,Math.floor(Number(previous.stats?.[key]?.[from])||0));
+   for(let p=0;p<=100;p++)out.stats.deaths[to][p]=Math.max(0,Math.floor(Number(previous.stats?.deaths?.[from]?.[p])||0));
   }
   if(Number.isInteger(previous.selected)&&map[previous.selected]!=null)out.selected=map[previous.selected];
   if(Number.isInteger(previous.color)&&colors[previous.color])out.color=previous.color;
@@ -384,6 +461,7 @@ function load(){
   if(skins.some(a=>a.id===previous.skin))out.skin=previous.skin;
   if(trails.some(a=>a.id===previous.trail))out.trail=previous.trail;
   out.stats.seconds=Math.max(0,Number(previous.stats?.seconds)||0);
+  for(const g of gauntlets){const prev=previous.gauntlet?.[g.id];if(prev)for(const k of ["attempts","best","clears"])out.gauntlet[g.id][k]=Math.max(0,Math.floor(Number(prev[k])||0));}
   if(Array.isArray(previous.custom))out.custom=previous.custom.slice(0,24).filter(c=>c&&Array.isArray(c.items)&&typeof c.name==="string");
   if(previous.customBest&&typeof previous.customBest==="object")out.customBest=previous.customBest;
  }catch{}
@@ -393,14 +471,17 @@ const data=load();
 function countBits(v){let n=0;for(v=v>>>0;v;v>>>=1)n+=v&1;return n}
 function crystalTotal(){return data.crystals.reduce((a,b)=>a+countBits(b),0)}
 function winTotal(){return data.wins.filter(Boolean).length}
-function isUnlocked(a){return winTotal()>=(a.wins||0)&&crystalTotal()>=(a.coins||0)}
+function isUnlocked(a){return !!a&&winTotal()>=(a.wins||0)&&crystalTotal()>=(a.coins||0)&&(!a.gauntlet||data.gauntlet[a.gauntlet]?.clears>0)}
 function save(){try{localStorage.setItem(STORE,JSON.stringify(data));return true}catch{return false}}
 if(!isUnlocked(skins.find(a=>a.id===data.skin)))data.skin="prism";
 if(!isUnlocked(trails.find(a=>a.id===data.trail)))data.trail="classic";
-let selected=data.selected,level=levels[selected],practice=!!data.practice,sound=!!data.sound,customRun=null,statsClock=0,checkpointCrystals=0;
+if(data.color>=6&&!isUnlocked(specialColors.find(c=>c.index===data.color)))data.color=0;
+let selected=data.selected,level=levels[selected],practice=!!data.practice,sound=!!data.sound,customRun=null,gauntletRun=null,statsClock=0,checkpointCrystals=0;
 let state="menu",x=0,y=0,vy=0,grounded=true,rotation=0,attempt=0,checkpoint=0,checkpointIndex=0,deadAt=0,clock=0,countUntil=0,pausedFrom="playing",acc=0,held=false,buffer=0,particles=[],last=performance.now(),runTime=0,toastTimer=0,gamepadJump=false,gamepadPause=false,musicWanted=false;
 const canvas=$("canvas"),ctx=canvas.getContext("2d"),music=$("music"),screen=$("screen");
-const TRACKS={pulse:"pulse.mp3",skyline:"skyline.mp3",overdrive:"overdrive.mp3"};
+const TRACKS={pulse:"pulse.mp3",skyline:"skyline.mp3",overdrive:"overdrive.mp3",velocity:"velocity.mp3",oblivion:"oblivion.mp3"};
+const TRACK_LENGTH={pulse:30,skyline:30,overdrive:30,velocity:45,oblivion:60};
+function trackPosition(){return runTime%(TRACK_LENGTH[level.track||"pulse"]||30)}
 let currentTrack="";
 function selectTrack(){const name=level.track||"pulse";if(name!==currentTrack){music.pause();currentTrack=name;music.src=TRACKS[name];music.load?.();}}
 const activeInputs=new Set();
@@ -493,9 +574,22 @@ function overlayHide(){$("overlay").className="overlay hidden"}
 function updateRunStatus(){
  const mode=player.mode==="flight"?"FLIGHT":player.gravity===-1?"CEILING":"RUN";
  const speed=player.speedFactor===1?"":" · "+player.speedFactor.toFixed(2).replace(/0$/,"")+"×";
- $("hudStatus").textContent=(practice?"P · ":"")+"Try "+attempt+" · "+mode+speed+" · ◆"+countBits(player.crystals)+"/"+level.crystals.length;
+ $("hudStatus").textContent=(gauntletRun?("G "+(gauntletRun.index+1)+"/"+gauntletRun.stages.length+" · "):practice?"P · ":"")+"Try "+attempt+" · "+mode+speed+" · ◆"+countBits(player.crystals)+"/"+level.crystals.length;
 }
-function exitRun(){const wasCustom=!!customRun;showMenu();if(wasCustom)openPanel("editor");}
+function exitRun(){
+ const wasCustom=!!customRun,wasGauntlet=!!gauntletRun;
+ showMenu();if(wasCustom)openPanel("editor");else if(wasGauntlet)openPanel("gauntlet");
+}
+function retryRun(){if(gauntletRun){startGauntlet(gauntletRun.id);return;}start(state==="win") }
+function startGauntlet(id){
+ const g=gauntlets.find(x=>x.id===id);if(!g||portraitBlocked())return;
+ closePanel();customRun=null;practice=false;gauntletRun={id,stages:g.stages,index:0};
+ data.gauntlet[id].attempts++;selected=g.stages[0];level=levels[selected];data.selected=selected;save();start(true);
+}
+function nextGauntletStage(){
+ if(!gauntletRun||gauntletRun.index+1>=gauntletRun.stages.length)return;
+ gauntletRun.index++;selected=gauntletRun.stages[gauntletRun.index];level=levels[selected];data.selected=selected;save();start(true);
+}
 function updateControls(){
  const menu=state==="menu";
  document.body.classList.toggle("in-run",!menu);
@@ -524,12 +618,15 @@ function updateControls(){
 }
 function updateProgress(p){p=clamp(Math.floor(p),0,100);const str=p+"%";if($("progressText").textContent===str&&$("hudPct").textContent===str)return;$("progressFill").style.width=str;$("progressText").textContent=str;$("progress").setAttribute("aria-valuenow",p);$("hudFill").style.width=str;$("hudPct").textContent=str;$("hudProgress").setAttribute("aria-valuenow",p);}
 function drawCourses(){
- const list=$("courses"),scroll=list.scrollTop||0,scores=practice?data.practiceBest:data.best; $("campaignSummary").textContent=winTotal()+"/"+levels.length+" cleared · ◆ "+crystalTotal()+"/36";
- list.innerHTML=levels.map((l,i)=>'<button class="course '+(i===selected?"selected":"")+'" data-index="'+i+'" aria-pressed="'+(i===selected)+'" style="--c:'+l.color+';--c2:'+l.dark+'"><span class="course-visual"><span class="mini-platforms"><i></i><i></i><i></i><i></i></span></span><span class="course-info"><span class="course-name"><span class="course-number">'+String(i+1).padStart(2,"0")+'</span>'+l.name+'</span><span class="course-meta"><span class="difficulty">'+l.difficulty+'</span><span>'+Math.round(l.duration)+'s</span></span><span class="course-best"><span class="track"><span class="fill" style="display:block;width:'+scores[i]+'%;background:'+l.color+'"></span></span><span>'+(!practice&&data.wins[i]?"✓ 100%":scores[i]+"%")+'</span><span class="course-crystals">◆'+countBits(data.crystals[i])+'/3</span></span></span></button>').join("");
+ const list=$("courses"),scroll=list.scrollTop||0,scores=practice?data.practiceBest:data.best,expert=selected>=12;
+ $("campaignSummary").textContent=winTotal()+"/"+levels.length+" cleared · ◆ "+crystalTotal()+"/"+(levels.length*3);
+ $("classicTab").setAttribute("aria-pressed",String(!expert));$("expertTab").setAttribute("aria-pressed",String(expert));
+ const shown=levels.slice(expert?12:0,expert?levels.length:12);
+ list.innerHTML=shown.map(l=>{const i=l.index;return '<button class="course '+(i===selected?"selected":"")+'" data-index="'+i+'" aria-pressed="'+(i===selected)+'" style="--c:'+l.color+';--c2:'+l.dark+'"><span class="course-visual"><span class="mini-platforms"><i></i><i></i><i></i><i></i></span></span><span class="course-info"><span class="course-name"><span class="course-number">'+String(i+1).padStart(2,"0")+'</span>'+l.name+'</span><span class="course-meta"><span class="difficulty">'+l.difficulty+'</span><span>'+Math.round(l.duration)+'s</span></span><span class="course-best"><span class="track"><span class="fill" style="display:block;width:'+scores[i]+'%;background:'+l.color+'"></span></span><span>'+(!practice&&data.wins[i]?"✓ 100%":scores[i]+"%")+'</span><span class="course-crystals">◆'+countBits(data.crystals[i])+'/3</span></span></span></button>'}).join("");
  list.scrollTop=scroll;
  requestAnimationFrame(()=>{const b=list.querySelector?.(".course.selected");if(!b||list.scrollHeight<=list.clientHeight)return;const lr=list.getBoundingClientRect(),br=b.getBoundingClientRect();if(br.bottom>lr.bottom)list.scrollTop+=br.bottom-lr.bottom+2;else if(br.top<lr.top)list.scrollTop-=lr.top-br.top+2;});
  document.querySelectorAll(".course").forEach(b=>b.onclick=()=>{selected=Number(b.dataset.index);level=levels[selected];data.selected=selected;save();showMenu()});
- $("swatches").innerHTML=colors.map((c,i)=>'<button class="swatch '+(data.color===i?"active":"")+'" data-color="'+i+'" style="--sw:'+c+'" aria-label="Prism color '+["Mint","Amber","Violet","Blue","Pink","White"][i]+'" aria-pressed="'+(data.color===i)+'"></button>').join("");
+ $("swatches").innerHTML=colors.map((c,i)=>i>=6&&i!==data.color?"":'<button class="swatch '+(data.color===i?"active":"")+'" data-color="'+i+'" style="--sw:'+c+'" aria-label="Prism color '+colorNames[i]+'" aria-pressed="'+(data.color===i)+'"></button>').join("");
  document.querySelectorAll(".swatch").forEach(b=>b.onclick=()=>{data.color=Number(b.dataset.color);save();drawCourses()});
  drawPositionOptions();
 }
@@ -538,7 +635,7 @@ function drawPositionOptions(){
  document.querySelectorAll(".position-option").forEach(b=>b.onclick=()=>{data.position=Number(b.dataset.position);save();drawPositionOptions();resize()});
 }
 function showMenu(){
- state="menu";clearInputs();musicStop();customRun=null;level=levels[selected];save();player=newPlayer();particles=[];updateControls();updateProgress((practice?data.practiceBest:data.best)[selected]);drawCourses();selectTrack();
+ state="menu";clearInputs();musicStop();customRun=null;gauntletRun=null;practice=!!data.practice;level=levels[selected];save();player=newPlayer();particles=[];updateControls();updateProgress((practice?data.practiceBest:data.best)[selected]);drawCourses();selectTrack();
  setOverlay('<div class="dialog"><div class="eyebrow">'+level.difficulty+' course · '+Math.round(level.duration)+' sec</div><h2>'+level.name+'</h2><p>'+level.subtitle+'.</p><div class="dialog-buttons">'+overlayBtn("playBtn","▶ Play course","primary")+'</div>'+(practice?'<div class="hint">Practice checkpoints enabled</div>':'')+'</div>',"menu");
  $("playBtn").onclick=()=>start(true);
 }
@@ -550,18 +647,18 @@ function start(fresh=true){
  else {player=newPlayer(practice?checkpoint:0,level);if(practice)player.crystals=checkpointCrystals;}
  if(!customRun){data.stats[practice?"practiceAttempts":"attempts"][selected]++;save();}
  attempt++;particles=[];acc=0;clearInputs();runTime=player.elapsed;state="countdown";countUntil=performance.now()+2200;updateControls();updateProgress(player.x/level.end*100);
- musicStop();if(sound){try{music.currentTime=runTime%30;music.volume=0;music.play().then(()=>{if(state==="countdown")music.pause();music.volume=.6}).catch(()=>{});}catch{}}
+ musicStop();if(sound){try{music.currentTime=trackPosition();music.volume=0;music.play().then(()=>{if(state==="countdown")music.pause();music.volume=.6}).catch(()=>{});}catch{}}
  setOverlay('<div class="dialog countdown"><div class="eyebrow">'+(practice&&checkpoint?"Checkpoint":"Get ready")+'</div><h2 id="countNum">3</h2></div>',"");
 }
-function beginPlaying(){state="playing";overlayHide();updateControls();tryMusic(runTime%30);acc=0;}
+function beginPlaying(){state="playing";overlayHide();updateControls();tryMusic(trackPosition());acc=0;}
 function pause(){
  if(state==="paused"){resume();return}
  if(state!=="playing"&&state!=="countdown")return;
  pausedFrom=state;state="paused";clearInputs();acc=0;musicStop();updateControls();
  setOverlay('<div class="dialog"><div class="eyebrow">'+level.name+'</div><h2 class="small-title">Paused</h2><p>Take a breath. Your run is waiting.</p><div class="dialog-buttons">'+overlayBtn("resumeOverlay","▶ Resume","primary")+overlayBtn("pauseRetry","Retry")+overlayBtn("pauseMenu","Courses","ghost")+'</div></div>');
- $("resumeOverlay").onclick=resume;$("pauseRetry").onclick=()=>start(false);$("pauseMenu").onclick=exitRun;
+ $("resumeOverlay").onclick=resume;$("pauseRetry").onclick=retryRun;$("pauseMenu").onclick=exitRun;
 }
-function resume(){if(state!=="paused"||portraitBlocked())return;state="playing";last=performance.now();acc=0;overlayHide();updateControls();tryMusic(runTime%30)}
+function resume(){if(state!=="paused"||portraitBlocked())return;state="playing";last=performance.now();acc=0;overlayHide();updateControls();tryMusic(trackPosition())}
 function remember(pct){
  const v=Math.floor(clamp(pct,0,100));
  if(customRun){if(customRun.savedId&&!practice)data.customBest[customRun.savedId]=Math.max(data.customBest[customRun.savedId]||0,v);save();return;}
@@ -570,13 +667,19 @@ function remember(pct){
  if(!practice&&pct>=100){data.wins[selected]=true;data.stats.clears[selected]++;data.crystals[selected]|=player.crystals&7;}save();
 }
 function end(won){
- if(state!=="playing")return;state=won?"win":"dead";musicStop();clearInputs();const pct=won?100:Math.floor(player.x/level.end*100);remember(pct);updateProgress(pct);updateControls();if(!won)burst(player.x,player.y+R,colors[data.color],35);const best=customRun?(data.customBest[customRun.savedId]||pct):(practice?data.practiceBest:data.best)[selected];
+ if(state!=="playing")return;state=won?"win":"dead";musicStop();clearInputs();const pct=won?100:Math.floor(player.x/level.end*100);if(!won&&!practice&&!customRun)data.stats.deaths[selected][clamp(pct,0,100)]++;remember(pct);updateProgress(pct);updateControls();if(!won)burst(player.x,player.y+R,colors[data.color],35);const best=customRun?(data.customBest[customRun.savedId]||pct):(practice?data.practiceBest:data.best)[selected];
+ if(gauntletRun){
+  const g=gauntlets.find(x=>x.id===gauntletRun.id),r=data.gauntlet[g.id],done=gauntletRun.index+(won?1:0),final=won&&done===g.stages.length;
+  r.best=Math.max(r.best,done);if(final)r.clears++;save();
+  setOverlay('<div class="dialog"><div class="eyebrow">'+g.name+'</div><h2 class="small-title">'+(final?"Gauntlet cleared!":won?"Stage cleared!":"Gauntlet ended")+'</h2><p>'+done+' / '+g.stages.length+' consecutive courses'+(!won?' · Died at '+pct+'%':'')+'</p><div class="dialog-buttons">'+overlayBtn("gAgain",won&&!final?"▶ Next stage":"↻ Restart gauntlet","primary")+overlayBtn("gExit","Gauntlet menu","ghost")+'</div></div>');
+  $("gAgain").onclick=won&&!final?nextGauntletStage:()=>startGauntlet(g.id);$("gExit").onclick=exitRun;return;
+ }
  setOverlay('<div class="dialog"><div class="eyebrow">'+(won?(practice?"Practice complete":"Course cleared"):(practice?"Practice run":"Attempt "+attempt))+'</div><h2 class="small-title">'+(won?"Brilliant!":pct+"%")+'</h2><p>'+(won?("You reached the finish. "+(customRun?"":("◆ "+countBits(player.crystals)+"/3 crystals"+(practice?" (practice)":" banked.")))):("Best "+best+"%"+(practice&&checkpoint?" · Checkpoint at "+Math.floor(checkpoint/level.end*100)+"%":"")) )+'</p><div class="dialog-buttons">'+overlayBtn("again",won?"▶ Play again":(practice&&checkpoint?"↻ Checkpoint":"↻ Retry"),"primary")+overlayBtn("exitEnd","Courses","ghost")+(won&&!customRun&&selected<levels.length-1?overlayBtn("nextCourse","Next course"):"")+'</div></div>');
  $("again").onclick=()=>start(won);$("exitEnd").onclick=exitRun;if($("nextCourse"))$("nextCourse").onclick=()=>{selected++;level=levels[selected];data.selected=selected;save();start(true)};
 }
 function notify(msg){$("toast").textContent=msg;$("toast").classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").classList.remove("show"),1300)}
 function burst(px,py,c,n){for(let i=0;i<n;i++)particles.push({x:px,y:py,vx:(Math.random()-.5)*280,vy:(Math.random()-.15)*230,life:.3+Math.random()*.5,max:.8,color:c,size:2+Math.random()*5});}
-function jump(){if(state==="playing"){player.buffer=.14;}else if(state==="menu")start(true);else if(state==="dead")start(false);else if(state==="win")start(true);else if(state==="paused")resume();}
+function jump(){if(state==="playing"){player.buffer=.14;}else if(state==="menu")start(true);else if(state==="dead")retryRun();else if(state==="win"){if(gauntletRun&&gauntletRun.index+1<gauntletRun.stages.length)nextGauntletStage();else retryRun();}else if(state==="paused")resume();}
 function tick(){
  const wasGround=player.grounded;const oldY=player.y;
  const tap=!!player.inputTap;player.inputTap=false;physics(player,STEP,level,tap||held&&player.grounded,held);
@@ -604,7 +707,7 @@ function drawSkin(skin,sz,c){
   ctx.fillStyle=c+"bb";ctx.beginPath();ctx.arc(0,0,sz*.64,0,2*Math.PI);ctx.fill();
   if(skin==="halo"){ctx.strokeStyle="#fff9c4";ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(0,0,sz*.82,0,2*Math.PI);ctx.stroke();}
  }else{
-  let points=skin==="dart"?shape(3,sz*1.17,-Math.PI/2):skin==="hex"?shape(6,sz*1.08,0):skin==="nova"||skin==="crown"?Array.from({length:skin==="nova"?8:12},(_,i)=>{const n=skin==="nova"?8:12,a=i*2*Math.PI/n-Math.PI/2,r=sz*(i%2===0?1.13:.54);return [Math.cos(a)*r,Math.sin(a)*r]}):[[0,-sz*1.12],[sz*1.12,0],[0,sz*1.12],[-sz*1.12,0]];
+  let points=skin==="dart"?shape(3,sz*1.17,-Math.PI/2):skin==="hex"?shape(6,sz*1.08,0):skin==="titan"?shape(7,sz*1.08,0):skin==="eclipse"?shape(8,sz*1.1,Math.PI/8):skin==="nova"||skin==="crown"||skin==="vortex"||skin==="legend"?Array.from({length:skin==="nova"?8:skin==="vortex"?10:skin==="legend"?14:12},(_,i)=>{const n=skin==="nova"?8:skin==="vortex"?10:skin==="legend"?14:12,a=i*2*Math.PI/n-Math.PI/2,r=sz*(i%2===0?1.13:.54);return [Math.cos(a)*r,Math.sin(a)*r]}):[[0,-sz*1.12],[sz*1.12,0],[0,sz*1.12],[-sz*1.12,0]];
   poly(points,"#142335",c,2.5);ctx.shadowBlur=0;poly(points.map(([x,y])=>[x*.63,y*.63]),c+"bb");poly([[0,-sz*.55],[0,0],[-sz*.55,0]],"#ffffff99");
  }
 }
@@ -616,6 +719,9 @@ function drawTrail(x,y,c,trail){
   else if(trail==="stardust"){ctx.fillRect(ox,oy,2+i%3,2+i%3);ctx.fillRect(ox+2,oy-7+(i%4),2,2);}
   else if(trail==="comet"){ctx.fillRect(ox,oy-2,8,5-i*.35);}
   else if(trail==="aurora"){ctx.fillStyle=(i%2?"#70f3df":"#c8a2ff")+a;ctx.fillRect(ox,oy,5,3);}
+  else if(trail==="lightning"){line(ox,oy+(i%2?3:-3),ox+7,oy+(i%2?-3:3),"#f5dd75"+a,2);}
+  else if(trail==="spectrum"){ctx.fillStyle=["#ff779d","#f6c96a","#aafa77","#78eaff","#c8a2ff"][i%5]+a;ctx.fillRect(ox,oy+Math.sin(i*.8)*5,6,4);}
+  else if(trail==="legendTrail"){poly([[ox,oy-4],[ox+2,oy-1],[ox+5,oy],[ox+2,oy+1],[ox,oy+4],[ox-2,oy+1],[ox-5,oy],[ox-2,oy-1]],"#ffe991"+a);}
   else if(i<=6)ctx.fillRect(ox,oy,3,3);
  }
 }
@@ -714,6 +820,7 @@ const palette=[
  {id:"highblock",type:"b",a:103,b:115,name:"Tall block",short:"Tall",icon:"▉"},
  {id:"g",type:"g",a:120,name:"Gap",short:"Gap",icon:"▁▁"},
  {id:"longgap",type:"g",a:335,name:"Long gap (ring)",short:"Long gap",icon:"▁  ▁"},
+ {id:"chainGap",type:"g",a:610,name:"Chain gap (two rings)",short:"Chain gap",icon:"▁    ▁"},
  {id:"u",type:"u",a:58,b:165,name:"Low overhead bar",short:"Stay low",icon:"▔"},
  {id:"p",type:"p",name:"Pulse pad",short:"Pad",icon:"⇈"},
  {id:"flight",type:"flight",name:"Flight gate",short:"Fly",icon:"⇗"},
@@ -737,29 +844,42 @@ function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&l
 function openPanel(type){
  if(state!=="menu")return;
  clearInputs();panelType=type;$("utilityPanel").hidden=false;
- $("utilityTitle").textContent={locker:"Locker",stats:"Statistics",editor:"Course editor"}[type];
+ $("utilityTitle").textContent={locker:"Locker",stats:"Statistics",editor:"Course editor",gauntlet:"Gauntlet"}[type];
  $("utilityKicker").textContent=type==="editor"?"MAKE YOUR OWN COURSE":"PRISM RUN";
- if(type==="locker")drawLocker();else if(type==="stats")drawStats();else if(type==="editor"){if(!draft)draft=newDraft(true);drawEditor();} $("utilityClose").focus?.();
+ if(type==="locker")drawLocker();else if(type==="stats")drawStats();else if(type==="gauntlet")drawGauntlet();else if(type==="editor"){if(!draft)draft=newDraft(true);drawEditor();} $("utilityClose").focus?.();
 }
 function closePanel(){$("utilityPanel").hidden=true;panelType="";clearInputs();save();}
-function requirement(a){return a.coins?"Collect "+a.coins+" crystals":a.wins?"Clear "+a.wins+" courses":"Available"}
+function requirement(a){return a.gauntlet?"Clear Expert circuit":a.coins?"Collect "+a.coins+" crystals":a.wins?"Clear "+a.wins+" courses":"Available"}
 function drawLocker(){
  const cards=(arr,key)=>arr.map(a=>{const ok=isUnlocked(a);return '<button class="unlock-card" data-unlock="'+key+':'+a.id+'" aria-pressed="'+(data[key]===a.id)+'" '+(!ok?"disabled":"")+'><span class="unlock-icon">'+a.icon+'</span><span><strong>'+a.name+'</strong><small>'+(!ok?requirement(a):data[key]===a.id?"Equipped":"Unlocked")+'</small></span></button>'}).join("");
- $("utilityBody").innerHTML='<div class="utility-summary"><span><b>'+winTotal()+'</b> / '+levels.length+' cleared</span><span>◆ <b>'+crystalTotal()+'</b> / 36 crystals</span></div><p>Unlock appearances by clearing courses and banking crystals on normal-mode finishes. Every shape uses the same collision area.</p><h3>Prism shapes</h3><div class="unlock-grid">'+cards(skins,"skin")+'</div><h3>Trails</h3><div class="unlock-grid">'+cards(trails,"trail")+'</div>';
+ const awards=[["First victory",winTotal()>=1],["Original master",data.wins.slice(0,12).every(Boolean)],["Expert conqueror",data.wins.slice(12).every(Boolean)],["All courses",winTotal()===levels.length],["Crystal collector",crystalTotal()>=18],["Crystal expert",crystalTotal()>=36],["Crystal legend",crystalTotal()===levels.length*3],["Gauntlet champion",gauntlets.some(g=>data.gauntlet[g.id].clears>0)],["Expert circuit",data.gauntlet.expert.clears>0]];
+ $("utilityBody").innerHTML='<div class="utility-summary"><span><b>'+winTotal()+'</b> / '+levels.length+' cleared</span><span>◆ <b>'+crystalTotal()+'</b> / '+(levels.length*3)+' crystals</span></div><p>Unlock appearances by clearing courses and banking crystals on normal-mode finishes. All shapes use the same collision area.</p><h3>Prism shapes</h3><div class="unlock-grid">'+cards(skins,"skin")+'</div><h3>Trails</h3><div class="unlock-grid">'+cards(trails,"trail")+'</div><h3>Special colors</h3><div class="unlock-grid">'+specialColors.map(a=>{const ok=isUnlocked(a);return '<button class="unlock-card" data-color-unlock="'+a.index+'" aria-pressed="'+(data.color===a.index)+'" '+(!ok?"disabled":"")+'><span class="unlock-icon" style="color:'+colors[a.index]+'">◆</span><span><strong>'+a.name+'</strong><small>'+(!ok?requirement(a):data.color===a.index?"Equipped":"Unlocked")+'</small></span></button>'}).join("")+'</div><h3>Achievements</h3><div class="award-grid">'+awards.map(([n,ok])=>'<span class="award '+(ok?"earned":"")+'">'+(ok?"✓ ":"◇ ")+n+'</span>').join("")+'</div>';
  document.querySelectorAll("[data-unlock]").forEach(b=>b.onclick=()=>{const [key,id]=b.dataset.unlock.split(":");const a=(key==="skin"?skins:trails).find(v=>v.id===id);if(a&&isUnlocked(a)){data[key]=id;save();drawLocker();}});
+ document.querySelectorAll("[data-color-unlock]").forEach(b=>b.onclick=()=>{const n=Number(b.dataset.colorUnlock),a=specialColors.find(x=>x.index===n);if(isUnlocked(a)){data.color=n;save();drawCourses();drawLocker();}});
+}
+function drawGauntlet(){
+ $("utilityBody").innerHTML='<p>Complete every course in a circuit consecutively. If you die or retry, the circuit starts over. Individual course clears and crystals still count. Practice mode is unavailable during a gauntlet.</p><div class="gauntlet-grid">'+gauntlets.map(g=>{const r=data.gauntlet[g.id];return '<div class="gauntlet-card"><strong>'+g.name+'</strong><p>'+g.desc+'</p><div class="gauntlet-stats"><span>Best '+r.best+'/'+g.stages.length+'</span><span>'+r.clears+' clears</span></div><button class="primary" data-gauntlet="'+g.id+'">▶ Start circuit</button></div>'}).join("")+'</div>';
+ document.querySelectorAll("[data-gauntlet]").forEach(b=>b.onclick=()=>startGauntlet(b.dataset.gauntlet));
 }
 function fmtTime(seconds){const n=Math.floor(seconds);return n>=3600?Math.floor(n/3600)+"h "+Math.floor(n%3600/60)+"m":Math.floor(n/60)+"m "+n%60+"s"}
+function deathCount(i){return data.stats.deaths[i].reduce((a,b)=>a+b,0)}
+function hottest(i){return data.stats.deaths[i].map((n,p)=>({n,p})).filter(x=>x.n).sort((a,b)=>b.n-a.n||a.p-b.p)}
+function drawDeathChart(i){
+ const exact=data.stats.deaths[i],total=deathCount(i),top=hottest(i).slice(0,3),bins=Array.from({length:20},(_,j)=>exact.slice(j*5,j===19?101:(j+1)*5).reduce((a,b)=>a+b,0)),max=Math.max(1,...bins);
+ $("deathChart").innerHTML='<div class="death-summary">'+total+' recorded deaths'+(top.length?' · Most frequent: '+top.map(x=>x.p+'% ('+x.n+')').join(', '):' · No deaths recorded since v1.4')+'</div><div class="death-bars">'+bins.map((n,j)=>'<div class="death-bin" title="'+(j*5)+'–'+(j===19?100:j*5+4)+'%: '+n+' deaths"><div class="death-bar" style="height:'+Math.max(2,n/max*100)+'%"></div></div>').join("")+'</div><div class="death-axis"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>';
+}
 function drawStats(){
  const sum=a=>a.reduce((s,n)=>s+n,0);
- const boxes=[[winTotal()+"/"+levels.length,"Courses cleared"],[crystalTotal()+"/36","Crystals banked"],[sum(data.stats.attempts)+sum(data.stats.practiceAttempts),"Attempts since v1.3"],[fmtTime(data.stats.seconds),"Play time since v1.3"]];
- $("utilityBody").innerHTML='<div class="stat-grid">'+boxes.map(([v,l])=>'<div class="stat-box"><strong>'+v+'</strong><small>'+l+'</small></div>').join("")+'</div><p>Normal/practice attempts: '+sum(data.stats.attempts)+' / '+sum(data.stats.practiceAttempts)+' · Normal completions since v1.3: '+sum(data.stats.clears)+'. Existing bests and clears are retained; earlier attempt/time statistics were not recorded.</p><div style="overflow:auto"><table class="stats-table"><thead><tr><th>Course</th><th>Best</th><th>Practice</th><th>◆</th><th>Attempts</th><th>Clears</th></tr></thead><tbody>'+levels.map((l,i)=>'<tr><td style="color:'+l.color+'">'+String(i+1).padStart(2,"0")+' '+l.name+'</td><td>'+data.best[i]+'%</td><td>'+data.practiceBest[i]+'%</td><td>'+countBits(data.crystals[i])+'/3</td><td>'+(data.stats.attempts[i]+data.stats.practiceAttempts[i])+'</td><td>'+data.stats.clears[i]+'</td></tr>').join("")+'</tbody></table></div>';
+ const boxes=[[winTotal()+"/"+levels.length,"Courses cleared"],[crystalTotal()+"/"+(levels.length*3),"Crystals banked"],[sum(data.stats.attempts)+sum(data.stats.practiceAttempts),"Attempts since v1.3"],[fmtTime(data.stats.seconds),"Play time since v1.3"]];
+ $("utilityBody").innerHTML='<div class="stat-grid">'+boxes.map(([v,l])=>'<div class="stat-box"><strong>'+v+'</strong><small>'+l+'</small></div>').join("")+'</div><p>Normal/practice attempts: '+sum(data.stats.attempts)+' / '+sum(data.stats.practiceAttempts)+' · Normal completions: '+sum(data.stats.clears)+'. Death locations are tracked from v1.4 (normal mode only).</p><div class="death-head"><h3>Death hotspots</h3><select id="deathCourse" aria-label="Select course for death chart">'+levels.map((l,i)=>'<option value="'+i+'" '+(i===selected?"selected":"")+'>'+String(i+1).padStart(2,"0")+' '+l.name+'</option>').join("")+'</select></div><div id="deathChart" class="death-chart"></div><div style="overflow:auto"><table class="stats-table"><thead><tr><th>Course</th><th>Best</th><th>Practice</th><th>◆</th><th>Attempts</th><th>Clears</th><th>Deaths</th><th>Hotspot</th></tr></thead><tbody>'+levels.map((l,i)=>'<tr><td style="color:'+l.color+'">'+String(i+1).padStart(2,"0")+' '+l.name+'</td><td>'+data.best[i]+'%</td><td>'+data.practiceBest[i]+'%</td><td>'+countBits(data.crystals[i])+'/3</td><td>'+(data.stats.attempts[i]+data.stats.practiceAttempts[i])+'</td><td>'+data.stats.clears[i]+'</td><td>'+deathCount(i)+'</td><td>'+(hottest(i)[0]?hottest(i)[0].p+"%":"—")+'</td></tr>').join("")+'</tbody></table></div>';
+ $("deathCourse").onchange=()=>drawDeathChart(Number($("deathCourse").value));drawDeathChart(selected);
 }
 function newDraft(starter=false){return {id:"c"+Date.now().toString(36)+Math.random().toString(36).slice(2,7),name:"My course",beats:32,speed:350,track:"pulse",items:starter?[[3,"s"],[5,"d"],[8,"b",74,94],[12,"p"],[13,"t"]]:[]}}
 function cleanName(v){return String(v||"My course").replace(/[<>&"'\u0000-\u001f]/g,"").trim().slice(0,40)||"My course"}
 function normalizeCourse(raw){
- const d={id:typeof raw.id==="string"&&/^c[a-z0-9]{4,30}$/i.test(raw.id)?raw.id:newDraft().id,name:cleanName(raw.name),beats:clamp(Math.round(Number(raw.beats)||32),12,96),speed:clamp(Math.round(Number(raw.speed)||350),260,480),track:["pulse","skyline","overdrive"].includes(raw.track)?raw.track:"pulse",items:[]};
+ const d={id:typeof raw.id==="string"&&/^c[a-z0-9]{4,30}$/i.test(raw.id)?raw.id:newDraft().id,name:cleanName(raw.name),beats:clamp(Math.round(Number(raw.beats)||32),12,160),speed:clamp(Math.round(Number(raw.speed)||350),260,480),track:Object.hasOwn(TRACKS,raw.track)?raw.track:"pulse",items:[]};
  const slots=new Map();
- for(const it of (Array.isArray(raw.items)?raw.items:[]).slice(0,192)){
+ for(const it of (Array.isArray(raw.items)?raw.items:[]).slice(0,320)){
   if(!Array.isArray(it)||typeof it[1]!=="string")continue;
   const beat=Math.round(Number(it[0])*2)/2;if(!Number.isFinite(beat)||beat<1.5||beat>d.beats-1.5)continue;
   const type=it[1],candidates=palette.filter(p=>p.type===type&&p.id!=="erase");if(!candidates.length)continue;
@@ -778,16 +898,16 @@ function drawEditor(){
  $("utilityBody").innerHTML='<div class="editor-layout">'+
  '<div class="editor-controls"><div class="editor-field"><label for="editorLibrary">Saved courses</label><select id="editorLibrary"><option value="">New draft</option>'+data.custom.map(c=>'<option value="'+esc(c.id)+'" '+(c.id===selectedId?"selected":"")+'>'+esc(c.name)+'</option>').join("")+'</select></div>'+
  '<div class="editor-field editor-name"><label for="editorName">Name</label><input id="editorName" maxlength="40" value="'+esc(draft.name)+'"></div>'+
- '<div class="editor-field"><label for="editorLength">Beats</label><input type="number" id="editorLength" min="12" max="96" step="1" value="'+draft.beats+'"></div>'+
+ '<div class="editor-field"><label for="editorLength">Beats</label><input type="number" id="editorLength" min="12" max="160" step="1" value="'+draft.beats+'"></div>'+
  '<div class="editor-field"><label for="editorSpeed">Speed</label><select id="editorSpeed">'+[260,300,350,390,430,480].map(n=>'<option value="'+n+'" '+(draft.speed===n?"selected":"")+'>'+n+'</option>').join("")+(![260,300,350,390,430,480].includes(draft.speed)?'<option selected value="'+draft.speed+'">'+draft.speed+'</option>':"")+'</select></div>'+
- '<div class="editor-field"><label for="editorTrack">Music</label><select id="editorTrack">'+[["pulse","Pulse"],["skyline","Skyline"],["overdrive","Overdrive"]].map(([v,n])=>'<option value="'+v+'" '+(draft.track===v?"selected":"")+'>'+n+'</option>').join("")+'</select></div></div>'+
+ '<div class="editor-field"><label for="editorTrack">Music</label><select id="editorTrack">'+[["pulse","Pulse"],["skyline","Skyline"],["overdrive","Overdrive"],["velocity","Velocity"],["oblivion","Oblivion"]].map(([v,n])=>'<option value="'+v+'" '+(draft.track===v?"selected":"")+'>'+n+'</option>').join("")+'</select></div></div>'+
  '<div class="editor-toolbox"><div class="editor-field"><label for="editorTool">Place</label><select id="editorTool">'+palette.map(t=>'<option value="'+t.id+'" '+(editorTool===t.id?"selected":"")+'>'+esc(t.name)+'</option>').join("")+'</select></div><div class="editor-actions"><button id="editorPrev" aria-label="Previous beats">◀</button><button id="editorNext" aria-label="Next beats">▶</button></div><span>Tap a half-beat cell to place or erase. Swipe to scroll.</span></div>'+
  '<div id="editorTimeline" class="editor-timeline"><div id="editorStrip" class="editor-strip"></div></div>'+
  '<div class="editor-actions"><button class="primary" id="editorTest">▶ Test play</button><button id="editorSave">Save course</button><button id="editorNew">New</button><button id="editorDelete" '+(selectedId?"":"disabled")+'>Delete</button><button id="editorShare">Import / export</button></div>'+
  '<div id="editorMessage" class="editor-message" role="status">'+(selectedId?"Saved course · best "+(data.customBest[selectedId]||0)+"%":"Draft · not yet saved")+'</div>'+
- '<div class="editor-extra" id="editorExtra"><p>Copy this course JSON to share it, or paste a course JSON and choose Import. Imports create a new draft.</p><textarea class="editor-import" id="editorJson" aria-label="Course JSON" rows="3"></textarea><div class="editor-share"><button id="editorCopy">Copy JSON</button><button id="editorImport">Import JSON</button></div></div></div>';
+ '<div class="editor-extra" id="editorExtra"><p>Share a self-contained level code, a hosted link or a downloadable .prism file. Paste a code or older JSON to import a new draft.</p><textarea class="editor-import" id="editorJson" aria-label="Level code or JSON" rows="3"></textarea><div class="editor-share"><button id="editorCopy">Copy code</button><button id="editorLink">Copy link</button><button id="editorDownload">Download level file</button><button id="editorImport">Import pasted</button><button id="editorFileBtn">Import file</button><input type="file" id="editorFile" accept=".prism,.json,application/json,text/plain" hidden></div></div></div>';
  $("editorName").oninput=()=>{draft.name=$("editorName").value;changeDraft();};
- $("editorLength").onchange=()=>{const n=clamp(Math.round(Number($("editorLength").value)||32),12,96);draft.beats=n;draft.items=draft.items.filter(it=>it[0]<=n-1.5);$("editorLength").value=n;changeDraft();drawTimeline();};
+ $("editorLength").onchange=()=>{const n=clamp(Math.round(Number($("editorLength").value)||32),12,160);draft.beats=n;draft.items=draft.items.filter(it=>it[0]<=n-1.5);$("editorLength").value=n;changeDraft();drawTimeline();};
  $("editorSpeed").onchange=()=>{draft.speed=Number($("editorSpeed").value);changeDraft()};
  $("editorTrack").onchange=()=>{draft.track=$("editorTrack").value;changeDraft()};
  $("editorTool").onchange=()=>{editorTool=$("editorTool").value};
@@ -799,10 +919,50 @@ function drawEditor(){
  $("editorSave").onclick=saveDraft;
  $("editorDelete").onclick=()=>{if(!selectedId)return;if(window.confirm?.("Delete this saved course?")===false)return;data.custom=data.custom.filter(c=>c.id!==selectedId);delete data.customBest[selectedId];save();draft=newDraft();draftDirty=false;editorScroll=0;drawEditor();editorMessage("Course deleted.");};
  $("editorTest").onclick=testDraft;
- $("editorShare").onclick=()=>{$("editorExtra").classList.toggle("open");$("editorJson").value=JSON.stringify(normalizeCourse(draft));};
- $("editorCopy").onclick=async()=>{const text=JSON.stringify(normalizeCourse(draft));$("editorJson").value=text;try{await navigator.clipboard.writeText(text);editorMessage("Course JSON copied.")}catch{$("editorJson").focus();$("editorJson").select();editorMessage("Select and copy the JSON manually.")}};
- $("editorImport").onclick=()=>{try{const raw=JSON.parse($("editorJson").value);if(!raw||!Array.isArray(raw.items))throw Error();if(!confirmReplace())return;draft=normalizeCourse({...raw,id:newDraft().id});draftDirty=true;editorScroll=0;drawEditor();editorMessage("Imported as a new draft. Save to keep it.")}catch{editorMessage("Invalid course JSON.")}};
+ $("editorShare").onclick=()=>{$("editorExtra").classList.toggle("open");$("editorJson").value=encodeCourseCode(draft);};
+ $("editorCopy").onclick=()=>copyShare(encodeCourseCode(draft),"Level code copied.");
+ $("editorLink").onclick=()=>{if(!location.protocol.startsWith("http")){editorMessage("Use the hosted GitHub Pages game for shareable links, or copy the code.");return;}const u=new URL(location.href);u.hash="course="+encodeCourseCode(draft);copyShare(u.href,"Level link copied.");};
+ $("editorDownload").onclick=()=>downloadCourse(draft);
+ $("editorImport").onclick=()=>importText($("editorJson").value);
+ $("editorFileBtn").onclick=()=>$("editorFile").click();
+ $("editorFile").onchange=async()=>{const file=$("editorFile").files?.[0];if(!file)return;if(file.size>150000){editorMessage("Level file is too large.");return;}try{importText(await file.text())}catch{editorMessage("Could not read the level file.")}};
  drawTimeline();
+}
+
+function encodeCourseCode(raw){
+ const d=normalizeCourse(raw),str=JSON.stringify([d.name,d.beats,d.speed,d.track,d.items]);
+ const bytes=new TextEncoder().encode(str);let binary="";
+ for(let i=0;i<bytes.length;i++)binary+=String.fromCharCode(bytes[i]);
+ return "PR14-"+btoa(binary).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+}
+function decodeCourseText(value){
+ let str=String(value||"").trim();
+ if(str.length>150000)throw Error("Too large");
+ if(str.includes("#course="))str=decodeURIComponent(str.split("#course=")[1]);
+ if(str.startsWith("PR14-")){
+  const b=str.slice(5).replace(/-/g,"+").replace(/_/g,"/");
+  const bytes=Uint8Array.from(atob(b),c=>c.charCodeAt(0));
+  const a=JSON.parse(new TextDecoder().decode(bytes));
+  if(!Array.isArray(a)||a.length!==5||!Array.isArray(a[4]))throw Error("Invalid code");
+  return {name:a[0],beats:a[1],speed:a[2],track:a[3],items:a[4]};
+ }
+ const raw=JSON.parse(str);if(!raw||!Array.isArray(raw.items))throw Error("Invalid JSON");return raw;
+}
+async function copyShare(text,msg){
+ $("editorJson").value=text;
+ try{await navigator.clipboard.writeText(text);editorMessage(msg)}catch{$("editorJson").focus();$("editorJson").select();editorMessage("Select and copy the displayed text manually.");}
+}
+function downloadCourse(raw){
+ const d=normalizeCourse(raw),{id,...content}=d,blob=new Blob([JSON.stringify(content,null,2)],{type:"application/json"});
+ const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=(d.name.replace(/[^a-z0-9_-]/gi,"-").replace(/-+/g,"-")||"course")+".prism";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
+ editorMessage("Level file created.");
+}
+function importText(str){
+ try{const raw=decodeCourseText(str);if(!confirmReplace())return false;draft=normalizeCourse({...raw,id:newDraft().id});draftDirty=true;editorScroll=0;drawEditor();editorMessage("Imported as a new draft. Save to keep it.");return true;}catch{editorMessage("Invalid level code, file or JSON.");return false;}
+}
+function importSharedLink(){
+ const hash=location.hash||"";if(!hash.startsWith("#course="))return;
+ try{const raw=decodeCourseText(hash);draft=normalizeCourse({...raw,id:newDraft().id});draftDirty=true;editorScroll=0;openPanel("editor");editorMessage("Shared level loaded. Test it or save your own copy.");history.replaceState(null,"",location.pathname+location.search);}catch{}
 }
 function drawTimeline(){
  const timeline=$("editorTimeline"),strip=$("editorStrip"),scroll=editorScroll||timeline.scrollLeft||0;
@@ -836,6 +996,9 @@ function testDraft(){
  customRun={savedId:!draftDirty&&data.custom.some(c=>c.id===draft.id)?draft.id:"",name:d.name};
  level=L;closePanel();start(true);
 }
+$("classicTab").onclick=()=>{if(selected>=12){selected=0;data.selected=0;showMenu();}};
+$("expertTab").onclick=()=>{if(selected<12){selected=12;data.selected=12;showMenu();}};
+$("gauntletBtn").onclick=()=>openPanel("gauntlet");
 $("lockerBtn").onclick=()=>openPanel("locker");$("statsBtn").onclick=()=>openPanel("stats");$("editorBtn").onclick=()=>openPanel("editor");$("utilityClose").onclick=closePanel;
 function playTarget(e){return !e.target.closest?.("button")&&(state==="playing"||state==="countdown");}
 screen.addEventListener("touchstart",e=>{
@@ -859,19 +1022,20 @@ window.addEventListener("keydown",e=>{
  if(e.target.tagName==="BUTTON"&&e.code==="Space"&&state!=="playing"&&state!=="countdown")return;
  if(["Space","ArrowUp","KeyW"].includes(e.code)){e.preventDefault();if(!e.repeat)pressInput("key-"+e.code,true);}
  else if(!e.repeat&&["Escape","KeyP"].includes(e.code)){e.preventDefault();pause()}
- else if(e.code==="KeyR"&&!e.repeat&&state!=="menu"){e.preventDefault();start(state==="win")}
+ else if(e.code==="KeyR"&&!e.repeat&&state!=="menu"){e.preventDefault();retryRun()}
 });
 window.addEventListener("keyup",e=>{if(["Space","ArrowUp","KeyW"].includes(e.code))releaseInput("key-"+e.code)});
 window.addEventListener("blur",()=>{clearInputs();if(state==="playing"||state==="countdown")pause()});
 document.addEventListener("visibilitychange",()=>{if(document.hidden){save();if(state==="playing"||state==="countdown")pause()}});window.addEventListener("pagehide",save);
 $("practiceBtn").onclick=()=>{if(state!=="menu")return;practice=!practice;data.practice=practice;save();showMenu()};
-$("pauseBtn").onclick=pause;$("restartBtn").onclick=()=>start(state==="win");$("menuBtn").onclick=showMenu;
-const toggleSound=()=>{sound=!sound;data.sound=sound;save();if(!sound)musicStop();else if(state==="playing")tryMusic(runTime%30);updateControls()};
+$("pauseBtn").onclick=pause;$("restartBtn").onclick=retryRun;$("menuBtn").onclick=showMenu;
+const toggleSound=()=>{sound=!sound;data.sound=sound;save();if(!sound)musicStop();else if(state==="playing")tryMusic(trackPosition());updateControls()};
 $("soundBtn").onclick=toggleSound;$("hudSound").onclick=toggleSound;
-$("hudPause").onclick=pause;$("hudRetry").onclick=()=>start(state==="win");$("hudMenu").onclick=exitRun;
+$("hudPause").onclick=pause;$("hudRetry").onclick=retryRun;$("hudMenu").onclick=exitRun;
 $("fullBtn").onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen){await document.documentElement.requestFullscreen();requestLandscape();}else notify("Use Add to Home Screen for full-screen play.");}catch{notify("Use Add to Home Screen for full-screen play.")}};
 document.addEventListener("fullscreenchange",()=>{$("fullBtn").textContent=document.fullscreenElement?"⛶ Exit full screen":"⛶ Full screen";resize()});
 if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{});
-save();showMenu();resize();syncOrientation();requestAnimationFrame(frame);
+window.addEventListener("hashchange",()=>{if(state==="menu"&&(!draftDirty||window.confirm?.("Open shared level and replace the current draft?")!==false))importSharedLink()});
+save();showMenu();resize();syncOrientation();importSharedLink();requestAnimationFrame(frame);
 </script>
 </body></html>
