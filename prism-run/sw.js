@@ -1,7 +1,8 @@
-const CACHE="prism-run-v1";
+const CACHE="prism-run-v1.1";
 const ASSETS=["./","./index.html","./pulse.mp3","./manifest.webmanifest","./icon-192.png","./icon-512.png"];
-self.addEventListener("install",e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())));
+self.addEventListener("install",e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS.map(url=>new Request(url,{cache:"reload"})))).then(()=>self.skipWaiting())));
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith("prism-run-")&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener("fetch",e=>{if(e.request.method!=="GET"||new URL(e.request.url).origin!==self.location.origin)return;
+if(e.request.mode==="navigate"){e.respondWith(fetch(e.request,{cache:"no-cache"}).catch(()=>caches.match("./index.html")));return}
 if(e.request.headers.has("range")){e.respondWith(caches.match(e.request.url).then(async r=>{if(!r)return fetch(e.request);const a=await r.arrayBuffer(),m=e.request.headers.get("range").match(/^bytes=(\d*)-(\d*)$/);if(!m)return r;let start=m[1]?Number(m[1]):Math.max(0,a.byteLength-Number(m[2])),end=m[1]&&m[2]?Math.min(Number(m[2]),a.byteLength-1):a.byteLength-1;if(start>end||start>=a.byteLength)return new Response(null,{status:416,headers:{"Content-Range":"bytes */"+a.byteLength}});return new Response(a.slice(start,end+1),{status:206,headers:{"Content-Type":r.headers.get("Content-Type")||"audio/mpeg","Content-Range":"bytes "+start+"-"+end+"/"+a.byteLength,"Content-Length":String(end-start+1),"Accept-Ranges":"bytes"}})}));return}
 e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request).catch(()=>e.request.mode==="navigate"?caches.match("./index.html"):Response.error())))});
