@@ -89,6 +89,38 @@ body.in-run .toast{bottom:max(20px,calc(env(safe-area-inset-bottom) + 8px));z-in
  body:not(.in-run) .brand small{display:none}
  body:not(.in-run) .icon-button{min-height:35px;font-size:12px;padding:6px 10px}
 }
+
+/* v1.2 – eight courses and a thumb-friendly adjustable player position. */
+.courses{grid-template-columns:repeat(4,minmax(0,1fr))}
+.course-number{font-size:.73em;font-weight:750;color:var(--c);margin-right:5px;letter-spacing:.5px}
+.settings{display:flex;gap:16px 32px;align-items:center;justify-content:flex-start}
+.settings-row{display:flex;align-items:center;gap:8px;min-width:0}
+.position-options{display:flex;gap:4px;align-items:center;flex-wrap:nowrap}
+.position-option{background:#182538;font-size:12px;padding:8px 11px;min-height:38px;border:1px solid #304159;border-radius:9px}
+.position-option[aria-pressed=true]{color:#9cffde;background:#153a35;border-color:#72f3cf}
+.position-option .pct{font-size:10px;font-weight:650;opacity:.8;margin-left:3px}
+@media(max-width:800px) and (min-height:551px){.courses{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(orientation:landscape) and (max-height:550px){
+ body:not(.in-run) .wrap{grid-template-columns:minmax(0,1.28fr) minmax(240px,1fr)}
+ body:not(.in-run) .menu-only{overflow:hidden}
+ body:not(.in-run) .section-head{flex:none}
+ body:not(.in-run) .courses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(46px,max-content);gap:5px;overflow-y:auto;min-height:0;flex:1;padding:2px 3px 3px 2px;align-content:start;scrollbar-width:thin;touch-action:pan-y}
+ body:not(.in-run) .course{display:block;min-height:46px;border-left:3px solid var(--c);background:linear-gradient(120deg,color-mix(in srgb,var(--c2),#111a27 70%),#111a27 65%);border-radius:8px;touch-action:pan-y}
+ body:not(.in-run) .course-visual{display:none}
+ body:not(.in-run) .course-info{padding:5px 6px;gap:3px}
+ body:not(.in-run) .course-name{font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ body:not(.in-run) .course-number{margin-right:3px}
+ body:not(.in-run) .course-meta{font-size:9.5px;flex-wrap:nowrap}
+ body:not(.in-run) .course-best{font-size:9px}
+ body:not(.in-run) .settings{display:grid;gap:5px;padding:6px 8px;flex:none;align-items:center}
+ body:not(.in-run) .settings-row{gap:7px;justify-content:space-between}
+ body:not(.in-run) .settings strong{font-size:10.5px}
+ body:not(.in-run) .swatch{width:23px;height:23px;min-height:23px}
+ body:not(.in-run) .position-options{gap:3px}
+ body:not(.in-run) .position-option{font-size:10px;min-height:28px;padding:5px 7px;line-height:1.2;border-radius:7px}
+ body:not(.in-run) .position-option .pct{display:none}
+ body:not(.in-run) .footer{flex:none;font-size:9px;margin-top:4px}
+}
 </style>
 </head>
 <body>
@@ -110,8 +142,8 @@ body.in-run .toast{bottom:max(20px,calc(env(safe-area-inset-bottom) + 8px));z-in
 <div class="toast" id="toast" role="status"></div>
 </section>
 <div class="below"><span class="control-note">Tap the playfield or press Space / ↑ / controller A to jump.</span><div class="controls"><button id="practiceBtn" aria-pressed="false">◇ Practice: off</button><button id="pauseBtn" class="hide">Ⅱ Pause</button><button id="restartBtn" class="hide">↻ Retry</button><button id="menuBtn" class="hide">Courses</button></div></div>
-<div class="menu-only"><div class="section-head"><h2>Choose a course</h2><span>3 original courses</span></div><div class="courses" id="courses"></div>
-<div class="settings"><strong>Prism color</strong><div id="swatches" class="swatches"></div></div><div class="footer">v1.1 · No ads · Progress saved on this device</div></div>
+<div class="menu-only"><div class="section-head"><h2>Choose a course</h2><span>8 original courses</span></div><div class="courses" id="courses"></div>
+<div class="settings"><div class="settings-row"><strong>Prism color</strong><div id="swatches" class="swatches"></div></div><div class="settings-row"><strong>Player position</strong><div id="positionOptions" class="position-options" role="group" aria-label="Player position"></div></div></div><div class="footer">v1.2 · No ads · Progress saved on this device</div></div>
 </main>
 <div id="rotateGate" hidden role="status"><div><div class="rotate-icon" aria-hidden="true">▯↻</div><h2>Rotate to landscape</h2><p>Turn your phone or tablet sideways to play. If the screen does not rotate, turn off Portrait Orientation Lock.</p></div></div>
 <audio id="music" preload="auto" loop src="pulse.mp3"></audio>
@@ -122,26 +154,83 @@ const $=s=>document.getElementById(s);
 const definitions=[
  {name:"First Light",subtitle:"Find your rhythm",difficulty:"Easy",color:"#72f3cf",dark:"#174c47",sky:"#0b2131",speed:315,beats:56,checkpoints:[16,32,46],items:[
  [3,"s"],[5,"s"],[7,"d"],[9.5,"s"],[12,"b",58,72],[14,"s"],[18,"d"],[20.5,"b",52,76],[23,"s"],[25,"d"],[27.5,"p"],[28.2,"t"],[30,"s"],[34,"s"],[36,"b",69,88],[39,"d"],[42,"s"],[44,"d"],[48,"b",44,72],[50.5,"d"],[53,"s"]]},
+ {name:"Skyline Drift",subtitle:"Leap over the city's broken bridges",difficulty:"Easy+",color:"#64cfff",dark:"#164569",sky:"#0b223a",speed:338,beats:58,track:"skyline",checkpoints:[16.5,34,48],items:[
+ [3,"s"],[5,"d"],[7,"g",94],[9.5,"s"],[12,"b",62,83],[14.5,"g",102],
+ [18,"d"],[20,"b",64,84],[22.25,"g",105],[24.5,"t"],[27,"p"],[27.8,"t"],[30.2,"b",65,82],[32.25,"g",100],
+ [36,"s"],[38,"g",112],[40.25,"b",71,88],[42.7,"d"],[44.75,"g",110],[46.5,"s"],
+ [50,"t"],[52.15,"g",114],[54.25,"b",70,92],[56.25,"d"]]},
  {name:"Afterburn",subtitle:"Keep the momentum",difficulty:"Medium",color:"#ffb85e",dark:"#5a3529",sky:"#26192c",speed:365,beats:60,checkpoints:[17,34,49],items:[
  [3,"d"],[5,"b",65,82],[7,"s"],[8.75,"t"],[11,"b",80,90],[13,"s"],[15,"d"],[19,"p"],[19.72,"t"],[22,"b",68,110],[24,"d"],[26,"s"],[27.75,"t"],[30,"b",83,98],[32,"d"],[36,"s"],[37.75,"b",72,76],[40,"t"],[42,"d"],[44,"p"],[44.75,"b",65,82],[47,"d"],[51,"t"],[53.25,"b",88,100],[55.5,"s"],[57.25,"d"]]},
- {name:"Night Circuit",subtitle:"Precision under pressure",difficulty:"Hard",color:"#bda2ff",dark:"#40295f",sky:"#1b1837",speed:425,beats:64,checkpoints:[18,35,43.4,46.45,51],items:[
- [2.8,"t"],[4.6,"b",88,92],[6.5,"d"],[8.1,"t"],[10,"b",100,103],[12,"d"],[13.6,"b",48,70],[15.2,"t"],[16.8,"s"],[20,"p"],[20.68,"b",103,105],[22.5,"t"],[24.3,"d"],[26,"b",94,95],[27.9,"t"],[29.7,"s"],[31.25,"t"],[33.1,"b",75,89],[37,"t"],[38.8,"b",102,110],[40.7,"d"],[42.3,"t"],[44.15,"p"],[44.95,"t"],[47.5,"b",66,92],[49.45,"d"],[53,"d"],[54.7,"b",100,102],[56.6,"t"],[58.4,"d"],[60,"t"],[61.8,"b",86,95]]}
+ {name:"Glass Harbor",subtitle:"Jump the gaps, stay low beneath overhead bars",difficulty:"Medium+",color:"#ff82c2",dark:"#59334e",sky:"#26192f",speed:390,spikeHeight:39,beats:64,track:"skyline",checkpoints:[17.2,34,49.5],items:[
+ [3,"g",103],[5.1,"d"],[7.2,"b",76,92],[9.2,"u",64,148],[11.2,"t"],[13.1,"g",115],[15.3,"d"],
+ [19,"p"],[19.72,"g",130],[22,"b",81,98],[24.2,"u",64,150],[26,"t"],[27.8,"g",115],[30,"b",82,95],[32.1,"d"],
+ [36,"u",61,165],[38,"t"],[40,"g",125],[42.1,"b",88,100],[44.25,"d"],[46,"p"],[46.72,"t"],
+ [51.1,"g",128],[53.15,"t"],[55.1,"b",81,95],[57.25,"u",60,156],[59.2,"t"],[61.2,"g",125]]},
+ {name:"Night Circuit",subtitle:"Precision under pressure",difficulty:"Hard",color:"#bda2ff",dark:"#40295f",sky:"#1b1837",speed:425,spikeHeight:42,track:"overdrive",beats:64,checkpoints:[18,35,43.4,46.35,51],items:[
+ [2.8,"t"],[4.6,"b",88,92],[6.5,"d"],[8.1,"t"],[10,"b",100,103],[12,"d"],[13.6,"b",48,70],[15.2,"t"],[16.8,"s"],[20,"p"],[20.68,"b",103,105],[22.5,"t"],[24.3,"d"],[26,"b",94,95],[27.9,"t"],[29.7,"s"],[31.25,"t"],[33.1,"b",75,89],[37,"t"],[38.8,"b",102,110],[40.7,"d"],[42.3,"t"],[44.15,"p"],[44.95,"t"],[47.04,"b",86,104],[49.2,"t"],[53,"d"],[54.7,"b",100,102],[56.6,"t"],[58.4,"d"],[60,"t"],[61.8,"b",86,95]]},
+ {name:"Solar Flare",subtitle:"Master four-spike chains and the pulse-pad launch",difficulty:"Hard+",color:"#ff875f",dark:"#61352c",sky:"#301c2a",speed:437,spikeHeight:43,beats:68,track:"overdrive",checkpoints:[17.8,33.3,51.2],items:[
+ [2.8,"t"],[4.5,"g",125],[6.25,"b",92,105],[8.1,"u",58,155],[9.9,"q"],[11.8,"b",86,102],[13.6,"g",138],[15.6,"t"],
+ [19.3,"p"],[20,"b",105,126],[22,"q"],[23.8,"g",135],[25.5,"t"],[27.2,"u",58,168],[29.1,"b",100,96],[31,"q"],
+ [35,"g",145],[36.8,"d"],[38.5,"b",95,108],[40.25,"t"],[42,"u",60,170],[43.7,"g",135],[45.5,"q"],[47.3,"p"],[48.05,"g",155],
+ [53,"t"],[54.7,"b",103,115],[56.65,"g",150],[58.3,"q"],[60,"u",58,165],[61.8,"t"],[63.5,"b",91,108],[65.3,"g",140]]},
+ {name:"Ion Storm",subtitle:"Quick transitions through the electric storm",difficulty:"Expert",color:"#d4ed6c",dark:"#3f572a",sky:"#172b2b",speed:460,spikeHeight:45,beats:72,track:"pulse",checkpoints:[17.4,35.8,53.4,64.4],items:[
+ [2.7,"q"],[4.3,"b",98,100],[5.95,"g",152],[7.7,"t"],[9.2,"u",56,177],[10.95,"b",96,115],[12.6,"q"],[14.35,"g",155],[16,"d"],
+ [19.3,"p"],[20,"q"],[22,"b",105,115],[23.7,"g",155],[25.35,"t"],[26.8,"b",62,90],[27.3,"b",107,98],[29.15,"u",58,178],[31,"q"],[32.8,"g",159],[34.4,"d"],
+ [37.7,"t"],[39.3,"b",103,108],[40.9,"g",161],[42.65,"q"],[44.4,"u",56,185],[46,"g",145],[47.6,"p"],[48.25,"b",109,119],[50.4,"q"],[52,"s"],
+ [55,"g",163],[56.6,"b",108,116],[58.3,"q"],[60.05,"u",58,195],[61.65,"g",157],[63.3,"d"],
+ [66,"t"],[67.55,"b",103,118],[69.25,"q"],[70.9,"s"]]},
+ {name:"Event Horizon",subtitle:"The final test: speed, gaps and rapid-fire transitions",difficulty:"Extreme",color:"#a28aff",dark:"#402b68",sky:"#200f36",speed:480,spikeHeight:46,beats:80,track:"overdrive",checkpoints:[17.5,34.5,51.5,67.5],items:[
+ [2.5,"q"],[4.05,"g",164],[5.7,"b",105,115],[7.2,"q"],[8.9,"u",55,190],[10.6,"g",165],[12.25,"b",68,105],[12.76,"b",110,105],[14.6,"t"],[16.1,"g",152],
+ [19.1,"p"],[19.8,"g",187],[21.75,"q"],[23.2,"b",108,110],[24.8,"u",56,186],[26.5,"t"],[27.95,"g",165],[29.6,"q"],[31.1,"b",105,120],[32.9,"d"],
+ [36.2,"g",176],[37.8,"q"],[39.3,"u",55,185],[40.9,"b",104,117],[42.4,"q"],[43.95,"g",174],[45.5,"p"],[46.25,"b",113,130],[48.15,"q"],[49.8,"g",173],
+ [53.1,"b",110,113],[54.8,"q"],[56.3,"g",172],[58.0,"u",55,196],[59.6,"t"],[61.05,"b",63,96],[61.55,"b",112,117],[63.3,"q"],[65.05,"g",176],[66.4,"s"],
+ [69.2,"q"],[70.8,"b",109,121],[72.4,"g",180],[74.05,"q"],[75.65,"u",54,189],[77.3,"g",177],[78.8,"d"]]}
 ];
 function buildLevel(d,index){
  const unit=d.speed*BEAT,obs=[];
- for(const [beat,type,a,b] of d.items){const x=beat*unit;if(type==="s"||type==="d"||type==="t"){for(let j=0;j<({s:1,d:2,t:3}[type]);j++)obs.push({kind:"spike",x:x+j*34,w:34,h:index===2?42:36});}
- else if(type==="b")obs.push({kind:"block",x,w:b,h:a});else obs.push({kind:"pad",x,w:42,h:8});}
- return {...d,unit,end:d.beats*unit,obs,checkpoints:d.checkpoints.map(n=>n*unit)};
+ for(const [beat,type,a,b] of d.items){
+  const x=beat*unit;
+  if("sdtq".includes(type)){for(let j=0;j<({s:1,d:2,t:3,q:4}[type]);j++)obs.push({kind:"spike",x:x+j*34,w:34,h:d.spikeHeight||36});}
+  else if(type==="b")obs.push({kind:"block",x,w:b,h:a});
+  else if(type==="g")obs.push({kind:"gap",x,w:a,h:0});
+  else if(type==="u")obs.push({kind:"beam",x,w:b,h:25,y:a});
+  else if(type==="p")obs.push({kind:"pad",x,w:42,h:8});
+ }
+ obs.sort((a,b)=>a.x-b.x);
+ return {...d,index,unit,end:d.beats*unit,obs,gaps:obs.filter(o=>o.kind==="gap"),checkpoints:d.checkpoints.map(n=>n*unit)};
 }
 const levels=definitions.map(buildLevel);
 const colors=["#72f3cf","#ffb85e","#bda2ff","#76bbff","#ff709f","#f3f5ff"];
-const defaults={selected:0,best:[0,0,0],wins:[false,false,false],practiceBest:[0,0,0],color:0,sound:true,practice:false};
-function load(){try{return {...defaults,...JSON.parse(localStorage.getItem("prism-run-v1")||"{}")}}catch{return {...defaults}}}
-const data=load(); if(!levels[data.selected])data.selected=0;if(!colors[data.color])data.color=0;
-function save(){try{localStorage.setItem("prism-run-v1",JSON.stringify(data))}catch{}}
+const STORE="prism-run-v1.2",LEGACY_STORE="prism-run-v1";
+const positions=[{value:22,label:"Left"},{value:30,label:"Offset"},{value:38,label:"Farther"}];
+function freshData(){return {selected:0,best:Array(levels.length).fill(0),wins:Array(levels.length).fill(false),practiceBest:Array(levels.length).fill(0),color:0,sound:true,practice:false,position:30};}
+function load(){
+ const out=freshData();
+ try{
+  const current=localStorage.getItem(STORE),legacy=current?null:localStorage.getItem(LEGACY_STORE);
+  const previous=JSON.parse(current||legacy||"{}");
+  const map=legacy?[0,2,4]:levels.map((_,i)=>i);
+  for(const [from,to] of map.entries()){
+   out.best[to]=Math.max(0,Math.min(100,Number(previous.best?.[from])||0));
+   out.practiceBest[to]=Math.max(0,Math.min(100,Number(previous.practiceBest?.[from])||0));
+   out.wins[to]=!!previous.wins?.[from];
+  }
+  if(Number.isInteger(previous.selected)&&map[previous.selected]!=null)out.selected=map[previous.selected];
+  if(Number.isInteger(previous.color)&&colors[previous.color])out.color=previous.color;
+  if(typeof previous.sound==="boolean")out.sound=previous.sound;
+  if(typeof previous.practice==="boolean")out.practice=previous.practice;
+  if(positions.some(p=>p.value===previous.position))out.position=previous.position;
+ }catch{}
+ return out;
+}
+const data=load();
+function save(){try{localStorage.setItem(STORE,JSON.stringify(data))}catch{}}
 let selected=data.selected,level=levels[selected],practice=!!data.practice,sound=!!data.sound;
 let state="menu",x=0,y=0,vy=0,grounded=true,rotation=0,attempt=0,checkpoint=0,checkpointIndex=0,deadAt=0,clock=0,countUntil=0,pausedFrom="playing",acc=0,held=false,buffer=0,particles=[],last=performance.now(),runTime=0,toastTimer=0,gamepadJump=false,gamepadPause=false,musicWanted=false;
 const canvas=$("canvas"),ctx=canvas.getContext("2d"),music=$("music"),screen=$("screen");
+const TRACKS={pulse:"pulse.mp3",skyline:"skyline.mp3",overdrive:"overdrive.mp3"};
+let currentTrack="";
+function selectTrack(){const name=level.track||"pulse";if(name!==currentTrack){music.pause();currentTrack=name;music.src=TRACKS[name];music.load?.();}}
 const activeInputs=new Set();
 function clearInputs(){activeInputs.clear();held=false;}
 function pressInput(id,navigate=false){if(state==="playing"||state==="countdown"){activeInputs.add(id);held=true;if(state==="playing")player.buffer=.14;}else if(navigate){jump();}}
@@ -150,7 +239,7 @@ function portraitBlocked(){return window.innerHeight>window.innerWidth&&(navigat
 function syncOrientation(){const blocked=portraitBlocked();$("rotateGate").hidden=!blocked;document.body.classList.toggle("rotate-blocked",blocked);if(blocked&&(state==="playing"||state==="countdown"))pause();}
 function requestLandscape(){try{const r=window.screen?.orientation?.lock?.("landscape");r?.catch(()=>{});}catch{}}
 let W=960,H=540,scale=1,floor=430,anchor=150;
-function resize(){const rect=screen.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(rect.width*dpr);canvas.height=Math.round(rect.height*dpr);if(!rect.width||!rect.height)return;const desiredW=Math.max(510,Math.min(state==="menu"?1040:1600,rect.width/(rect.height/540)));W=desiredW;H=rect.height/(rect.width/W);scale=canvas.width/W;floor=H*.79;anchor=Math.max(95,W*.19);ctx.setTransform(scale,0,0,scale,0,0)}
+function resize(){const rect=screen.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(rect.width*dpr);canvas.height=Math.round(rect.height*dpr);if(!rect.width||!rect.height)return;const desiredW=Math.max(510,Math.min(state==="menu"?1040:1600,rect.width/(rect.height/540)));W=desiredW;H=rect.height/(rect.width/W);scale=canvas.width/W;floor=H*.79;anchor=Math.max(95,W*data.position/100);ctx.setTransform(scale,0,0,scale,0,0)}
 new ResizeObserver(resize).observe(screen);window.addEventListener("orientationchange",()=>{setTimeout(()=>{resize();syncOrientation()},100)});window.addEventListener("resize",()=>{resize();syncOrientation()});
 function clamp(n,min,max){return Math.max(min,Math.min(max,n))}
 function overlaps(a,b,c,d){return a<d&&b>c}
@@ -161,7 +250,12 @@ function physics(p,dt,L,jump){
  const oldX=p.x,oldY=p.y;
  p.x+=L.speed*dt;p.vy-=GRAVITY*dt;p.y+=p.vy*dt;
  p.grounded=false;
- if(p.y<=0){p.y=0;p.vy=0;p.grounded=true;}
+ if(p.y<=0){
+  const overGap=L.gaps.some(o=>p.x>=o.x&&p.x<=o.x+o.w);
+  if(overGap){if(p.y< -22){p.dead=true;return p;}}
+  else if(oldY< -5){p.dead=true;return p;}
+  else{p.y=0;p.vy=0;p.grounded=true;}
+ }
  let landed=false;
  for(const o of L.obs){
   if(o.x>p.x+R+4)break;if(o.x+o.w<p.x-R-4)continue;
@@ -171,6 +265,8 @@ function physics(p,dt,L,jump){
   }else if(o.kind==="block"){
    if(overlaps(left,right,o.x,o.x+o.w)&&oldY>=o.h-2&&p.y<=o.h&&p.vy<=0){p.y=o.h;p.vy=0;p.grounded=true;landed=true;}
    else if(overlaps(left,right,o.x+2,o.x+o.w-2)&&overlaps(p.y+2,p.y+R*2-2,0,o.h-2)){p.dead=true;return p;}
+  }else if(o.kind==="beam"){
+   if(overlaps(left,right,o.x+2,o.x+o.w-2)&&overlaps(p.y+3,p.y+R*2-3,o.y+2,o.y+o.h-2)){p.dead=true;return p;}
   }else if(o.kind==="spike"){
    const near=clamp(o.x+o.w/2,left,right),height=o.h*(1-Math.abs(near-(o.x+o.w/2))/(o.w/2));
    if(height>0&&overlaps(left,right,o.x+2,o.x+o.w-2)&&p.y+5<height-3){p.dead=true;return p;}
@@ -212,20 +308,28 @@ function updateControls(){
 }
 function updateProgress(p){p=clamp(Math.floor(p),0,100);const str=p+"%";if($("progressText").textContent===str&&$("hudPct").textContent===str)return;$("progressFill").style.width=str;$("progressText").textContent=str;$("progress").setAttribute("aria-valuenow",p);$("hudFill").style.width=str;$("hudPct").textContent=str;$("hudProgress").setAttribute("aria-valuenow",p);}
 function drawCourses(){
- $("courses").innerHTML=levels.map((l,i)=>'<button class="course '+(i===selected?"selected":"")+'" data-index="'+i+'" aria-pressed="'+(i===selected)+'" style="--c:'+l.color+';--c2:'+l.dark+'"><span class="course-visual"><span class="mini-platforms"><i></i><i></i><i></i><i></i></span></span><span class="course-info"><span class="course-name">'+l.name+'</span><span class="course-meta"><span class="difficulty">'+l.difficulty+'</span><span>'+Math.round(l.beats*BEAT)+'s</span></span><span class="course-best"><span class="track"><span class="fill" style="display:block;width:'+data.best[i]+'%;background:'+l.color+'"></span></span><span>'+(data.wins[i]?"Cleared":data.best[i]+"%")+'</span></span></span></button>').join("");
+ const list=$("courses"),scroll=list.scrollTop||0,scores=practice?data.practiceBest:data.best;
+ list.innerHTML=levels.map((l,i)=>'<button class="course '+(i===selected?"selected":"")+'" data-index="'+i+'" aria-pressed="'+(i===selected)+'" style="--c:'+l.color+';--c2:'+l.dark+'"><span class="course-visual"><span class="mini-platforms"><i></i><i></i><i></i><i></i></span></span><span class="course-info"><span class="course-name"><span class="course-number">'+String(i+1).padStart(2,"0")+'</span>'+l.name+'</span><span class="course-meta"><span class="difficulty">'+l.difficulty+'</span><span>'+Math.round(l.beats*BEAT)+'s</span></span><span class="course-best"><span class="track"><span class="fill" style="display:block;width:'+scores[i]+'%;background:'+l.color+'"></span></span><span>'+(!practice&&data.wins[i]?"Cleared":scores[i]+"%")+'</span></span></span></button>').join("");
+ list.scrollTop=scroll;
+ requestAnimationFrame(()=>{const b=list.querySelector?.(".course.selected");if(!b||list.scrollHeight<=list.clientHeight)return;const lr=list.getBoundingClientRect(),br=b.getBoundingClientRect();if(br.bottom>lr.bottom)list.scrollTop+=br.bottom-lr.bottom+2;else if(br.top<lr.top)list.scrollTop-=lr.top-br.top+2;});
  document.querySelectorAll(".course").forEach(b=>b.onclick=()=>{selected=Number(b.dataset.index);level=levels[selected];data.selected=selected;save();showMenu()});
  $("swatches").innerHTML=colors.map((c,i)=>'<button class="swatch '+(data.color===i?"active":"")+'" data-color="'+i+'" style="--sw:'+c+'" aria-label="Prism color '+["Mint","Amber","Violet","Blue","Pink","White"][i]+'" aria-pressed="'+(data.color===i)+'"></button>').join("");
  document.querySelectorAll(".swatch").forEach(b=>b.onclick=()=>{data.color=Number(b.dataset.color);save();drawCourses()});
+ drawPositionOptions();
+}
+function drawPositionOptions(){
+ $("positionOptions").innerHTML=positions.map(p=>'<button class="position-option" data-position="'+p.value+'" aria-pressed="'+(data.position===p.value)+'" aria-label="Player position '+p.value+' percent from the left">'+p.label+'<span class="pct">'+p.value+'%</span></button>').join("");
+ document.querySelectorAll(".position-option").forEach(b=>b.onclick=()=>{data.position=Number(b.dataset.position);save();drawPositionOptions();resize()});
 }
 function showMenu(){
- state="menu";clearInputs();musicStop();player=newPlayer();particles=[];updateControls();updateProgress(data.best[selected]);drawCourses();
- setOverlay('<div class="dialog"><div class="eyebrow">'+level.difficulty+' course · '+Math.round(level.beats*BEAT)+' sec</div><h2>'+level.name+'</h2><p>'+level.subtitle+'. Jump over hazards, hit the pulse pads and reach the end.</p><div class="dialog-buttons">'+overlayBtn("playBtn","▶ Play course","primary")+'</div><div class="hint">'+(practice?"Practice checkpoints enabled":"One touch. One run. Make every jump count.")+'</div></div>',"menu");
+ state="menu";clearInputs();musicStop();player=newPlayer();particles=[];updateControls();updateProgress((practice?data.practiceBest:data.best)[selected]);drawCourses();selectTrack();
+ setOverlay('<div class="dialog"><div class="eyebrow">'+level.difficulty+' course · '+Math.round(level.beats*BEAT)+' sec</div><h2>'+level.name+'</h2><p>'+level.subtitle+'.</p><div class="dialog-buttons">'+overlayBtn("playBtn","▶ Play course","primary")+'</div><div class="hint">'+(practice?"Practice checkpoints enabled":"One touch. One run. Make every jump count.")+'</div></div>',"menu");
  $("playBtn").onclick=()=>start(true);
 }
 function tryMusic(pos){musicWanted=sound;if(!sound)return;music.volume=.6;try{if(Number.isFinite(pos))music.currentTime=pos;}catch{};music.play().catch(()=>{});}
 function musicStop(){musicWanted=false;music.pause()}
 function start(fresh=true){
- if(portraitBlocked()){syncOrientation();return}requestLandscape();
+ if(portraitBlocked()){syncOrientation();return}requestLandscape();selectTrack();
  if(fresh){attempt=0;checkpoint=0;checkpointIndex=0;player=newPlayer();}
  else player=newPlayer(practice?checkpoint:0);
  attempt++;particles=[];acc=0;clearInputs();runTime=player.x/level.speed;state="countdown";countUntil=performance.now()+2200;updateControls();updateProgress(player.x/level.end*100);
@@ -288,8 +392,19 @@ function render(time,dt){
  for(let j=1;j<5;j++)line(0,floor+j*18,W,floor+j*18,C+"15");
  ctx.save();ctx.shadowColor=C;ctx.shadowBlur=8+light*8;line(0,floor,W,floor,C,2);ctx.restore();ctx.globalAlpha=1;
  // Original triangular crystal hazards, solid columns and pulse pads.
- for(const o of L.obs){const sx=o.x-cam;if(sx<-100||sx>W+100)continue;
-  if(o.kind==="spike"){
+ for(const o of L.obs){const sx=o.x-cam;if(sx+o.w<-100||sx>W+100)continue;
+  if(o.kind==="gap"){
+   ctx.fillStyle="#070b15";ctx.fillRect(sx,floor-3,o.w,H-floor+3);
+   const abyss=ctx.createLinearGradient(0,floor,0,H);abyss.addColorStop(0,"#04070e");abyss.addColorStop(1,"#121b2d");ctx.fillStyle=abyss;ctx.fillRect(sx+2,floor+1,o.w-4,H-floor);
+   line(sx,floor-1,sx,floor+Math.min(68,H-floor),C,2);line(sx+o.w,floor-1,sx+o.w,floor+Math.min(68,H-floor),C,2);
+   ctx.fillStyle=C+"28";ctx.fillRect(sx,floor+5,7,Math.min(65,H-floor));ctx.fillRect(sx+o.w-7,floor+5,7,Math.min(65,H-floor));
+   ctx.fillStyle=C+"aa";ctx.font="bold 10px system-ui";ctx.textAlign="center";ctx.fillText("GAP",sx+o.w/2,floor+22);ctx.textAlign="start";
+  }else if(o.kind==="beam"){
+   const yy=floor-o.y-o.h;
+   ctx.save();ctx.shadowColor=C;ctx.shadowBlur=9;ctx.fillStyle=L.dark;ctx.fillRect(sx,yy,o.w,o.h);ctx.strokeStyle=C;ctx.lineWidth=2;ctx.strokeRect(sx+.5,yy+.5,o.w-1,o.h-1);ctx.shadowBlur=0;
+   ctx.fillStyle=C+"33";for(let j=8;j<o.w-9;j+=17)poly([[sx+j,yy+4],[sx+j+8,yy+4],[sx+j+1,yy+o.h-4],[sx+j-5,yy+o.h-4]],C+"48");
+   ctx.fillStyle=C;ctx.font="bold 10px system-ui";ctx.textAlign="center";ctx.fillText("STAY LOW",sx+o.w/2,yy-6);ctx.textAlign="start";ctx.restore();
+  }else if(o.kind==="spike"){
    ctx.save();ctx.shadowBlur=8;ctx.shadowColor=C;poly([[sx,floor],[sx+o.w*.5,floor-o.h],[sx+o.w,floor]],"#0c1525",C,1.9);ctx.shadowBlur=0;poly([[sx+o.w*.5,floor-o.h+6],[sx+o.w*.5,floor-5],[sx+o.w-5,floor-5]],C+"65");ctx.restore();
   }else if(o.kind==="block"){
    ctx.fillStyle=L.dark;ctx.fillRect(sx,floor-o.h,o.w,o.h);ctx.strokeStyle=C;ctx.lineWidth=2;ctx.strokeRect(sx+.5,floor-o.h+.5,o.w-1,o.h-1);ctx.fillStyle=C+"24";ctx.fillRect(sx+5,floor-o.h+5,o.w-10,6);for(let a=14;a<o.w-8;a+=22)line(sx+a,floor-8,sx+a+8,floor-o.h+16,C+"33",2);
@@ -345,6 +460,6 @@ $("hudPause").onclick=pause;$("hudRetry").onclick=()=>start(state==="win");$("hu
 $("fullBtn").onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen){await document.documentElement.requestFullscreen();requestLandscape();}else notify("Use Add to Home Screen for full-screen play.");}catch{notify("Use Add to Home Screen for full-screen play.")}};
 document.addEventListener("fullscreenchange",()=>{$("fullBtn").textContent=document.fullscreenElement?"⛶ Exit full screen":"⛶ Full screen";resize()});
 if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{});
-showMenu();resize();syncOrientation();requestAnimationFrame(frame);
+save();showMenu();resize();syncOrientation();requestAnimationFrame(frame);
 </script>
 </body></html>
